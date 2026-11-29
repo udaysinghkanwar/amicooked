@@ -18,10 +18,21 @@ describe("finishMessage", () => {
   });
 
   it("finishes a configured installation normally while preserving reopen instructions", () => {
-    const result = finishMessage([{ app: "Gemini", connected: true, ready: false, next: "set up. Reopen Gemini." }]);
-    expect(result.outro).toBe('You\'re in! Go ask your AI "am I cooked?" and brace yourself.');
+    const result = finishMessage([{ app: "Gemini", connected: true, ready: false, next: "set up. Reopen Gemini." }], "darwin");
+    expect(result.outro).toBe('You\'re in! Ask "am I cooked?" in Gemini (Task or Antigravity), and brace yourself.');
     expect(result.steps).toContain("Reopen Gemini");
     expect(result.outro).not.toContain("Almost there");
+  });
+
+  it("names where to ask in every connected app, and nowhere it isn't connected", () => {
+    const result = finishMessage([
+      { app: "Claude Desktop", ready: true, connected: true, next: "set up, and opening now." },
+      { app: "ChatGPT desktop (Codex)", ready: false, connected: true, next: "set up. Open ChatGPT." },
+      { app: "Gemini", ready: false, connected: true, next: "set up." },
+      { app: "Claude Code", ready: false, connected: false, next: "install Claude Code." },
+    ], "darwin");
+    expect(result.outro).toBe('You\'re in! Ask "am I cooked?" in Claude Desktop, ChatGPT (Codex or Work) or Gemini (Task or Antigravity), and brace yourself.');
+    expect(finishMessage([{ app: "Gemini", ready: false, connected: true, next: "set up." }], "win32").outro).toContain("in Antigravity CLI,");
   });
 
   it("does not hide an actual failed client behind another configured client", () => {
