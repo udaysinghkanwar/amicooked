@@ -292,7 +292,7 @@ async function configureClients(clients: ClientId[]): Promise<Outcome[]> {
         const tools = await checkMcp(configured);
         installGeminiSkill();
         p.log.success(`Gemini: MCP handshake and ${tools} tools verified.`);
-        const reopen = windows ? "Start a new Antigravity CLI session" : "Reopen Gemini or start a new Antigravity CLI session";
+        const reopen = windows ? "Start a new Antigravity CLI session" : "Reopen Gemini and start a Task";
         outcomes.push({ app: "Gemini", ready: false, connected: true, next: `set up. ${reopen}.` });
       } catch (error) {
         outcomes.push({ app: "Gemini", ready: false, connected: false, failed: true, next: "failed to connect." });
@@ -338,8 +338,19 @@ export function setupSucceeded(outcomes: Outcome[]): boolean {
   return outcomes.some(o => o.ready || o.connected) && !outcomes.some(o => o.failed);
 }
 
+/** Where each connected app answers "am I cooked?". Gemini on Mac only uses Am I Cooked in a Task, not a regular chat. */
+function whereToAsk(app: string, platform: NodeJS.Platform): string | null {
+  if (app === "Claude Desktop" || app === "Claude Code") return app;
+  if (app.startsWith("ChatGPT desktop")) return "ChatGPT (Codex or Work)";
+  if (app === "Gemini") return platform === "win32" ? "Antigravity CLI" : "a Gemini Task";
+  return null;
+}
+
+/** "a", "a or b", "a, b or c" */
+const either = (items: string[]) => items.length < 2 ? items.join("") : `${items.slice(0, -1).join(", ")} or ${items.at(-1)}`;
+
 /** Every app's next step, followed by the installation outcome. */
-export function finishMessage(outcomes: Outcome[]): { steps: string | null; outro: string } {
+export function finishMessage(outcomes: Outcome[], platform: NodeJS.Platform = process.platform): { steps: string | null; outro: string } {
   if (!outcomes.length) {
     const gemini = process.platform === "darwin" ? `, or Gemini (${GEMINI_DOWNLOAD})`
       : process.platform === "win32" ? `, or Antigravity CLI (${ANTIGRAVITY_CLI_INSTALL})` : "";
@@ -356,7 +367,11 @@ export function finishMessage(outcomes: Outcome[]): { steps: string | null; outr
       "Still stuck? Open a support ticket: https://github.com/udaysinghkanwar/amicooked/issues",
     ] : []),
   ].join("\n");
-  return { steps, outro: setupSucceeded(outcomes) ? "You're in! Go ask your AI \"am I cooked?\" and brace yourself." : failed ? "Setup needs another try. Follow the steps above." : "Almost there. Do the step above." };
+  const places = [...new Set(outcomes.filter((o) => o.connected).map((o) => whereToAsk(o.app, platform)).filter((x): x is string => Boolean(x)))];
+  const done = places.length
+    ? `You're in! Ask "am I cooked?" in ${either(places)}, and brace yourself.`
+    : "You're in! Go ask your AI \"am I cooked?\" and brace yourself.";
+  return { steps, outro: setupSucceeded(outcomes) ? done : failed ? "Setup needs another try. Follow the steps above." : "Almost there. Do the step above." };
 }
 
 function setupText(color: "green" | "blue" | "bold", text: string): string {
