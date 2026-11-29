@@ -292,7 +292,7 @@ async function configureClients(clients: ClientId[]): Promise<Outcome[]> {
         const tools = await checkMcp(configured);
         installGeminiSkill();
         p.log.success(`Gemini: MCP handshake and ${tools} tools verified.`);
-        const reopen = windows ? "Start a new Antigravity CLI session" : "Reopen Gemini and start a Task";
+        const reopen = windows ? "Start a new Antigravity CLI session" : "Reopen Gemini and use a Task or Antigravity";
         outcomes.push({ app: "Gemini", ready: false, connected: true, next: `set up. ${reopen}.` });
       } catch (error) {
         outcomes.push({ app: "Gemini", ready: false, connected: false, failed: true, next: "failed to connect." });
@@ -338,11 +338,11 @@ export function setupSucceeded(outcomes: Outcome[]): boolean {
   return outcomes.some(o => o.ready || o.connected) && !outcomes.some(o => o.failed);
 }
 
-/** Where each connected app answers "am I cooked?". Gemini on Mac only uses Am I Cooked in a Task, not a regular chat. */
+/** Where each connected app answers "am I cooked?". Gemini on Mac only uses Am I Cooked in a Task or Antigravity, not a regular chat. */
 function whereToAsk(app: string, platform: NodeJS.Platform): string | null {
   if (app === "Claude Desktop" || app === "Claude Code") return app;
   if (app.startsWith("ChatGPT desktop")) return "ChatGPT (Codex or Work)";
-  if (app === "Gemini") return platform === "win32" ? "Antigravity CLI" : "a Gemini Task";
+  if (app === "Gemini") return platform === "win32" ? "Antigravity CLI" : "Gemini (Task or Antigravity)";
   return null;
 }
 

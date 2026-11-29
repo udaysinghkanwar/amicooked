@@ -19,7 +19,7 @@ describe("finishMessage", () => {
 
   it("finishes a configured installation normally while preserving reopen instructions", () => {
     const result = finishMessage([{ app: "Gemini", connected: true, ready: false, next: "set up. Reopen Gemini." }], "darwin");
-    expect(result.outro).toBe('You\'re in! Ask "am I cooked?" in a Gemini Task, and brace yourself.');
+    expect(result.outro).toBe('You\'re in! Ask "am I cooked?" in Gemini (Task or Antigravity), and brace yourself.');
     expect(result.steps).toContain("Reopen Gemini");
     expect(result.outro).not.toContain("Almost there");
   });
@@ -31,7 +31,7 @@ describe("finishMessage", () => {
       { app: "Gemini", ready: false, connected: true, next: "set up." },
       { app: "Claude Code", ready: false, connected: false, next: "install Claude Code." },
     ], "darwin");
-    expect(result.outro).toBe('You\'re in! Ask "am I cooked?" in Claude Desktop, ChatGPT (Codex or Work) or a Gemini Task, and brace yourself.');
+    expect(result.outro).toBe('You\'re in! Ask "am I cooked?" in Claude Desktop, ChatGPT (Codex or Work) or Gemini (Task or Antigravity), and brace yourself.');
     expect(finishMessage([{ app: "Gemini", ready: false, connected: true, next: "set up." }], "win32").outro).toContain("in Antigravity CLI,");
   });
 
