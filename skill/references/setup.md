@@ -36,7 +36,7 @@ If you can run commands on the student’s computer, run the normal installer an
 4. Have the student sign in on their school's page. Never ask for their password.
 5. Relay the Next steps printed by setup. When the selected app is ready, start a chat or session there and ask “am I cooked?” If an app asks for connection approval, use its normal prompts.
 
-For ChatGPT desktop, switch to **Codex** and choose **This computer**. This setup configures local Codex MCP. ChatGPT Work uses [separate workspace settings](https://learn.chatgpt.com/docs/developer-settings#developer-settings).
+For ChatGPT desktop, ask in **Codex** (choose **This computer**) or in **Work**. Both use the local connection this setup configures.
 
 Setup downloads and verifies the lecture-video tools automatically. If the student asks to skip automatic video downloads, add `--skip-video-deps`. This applies to future updates too. Use `amicooked setup --with-video-deps` to re-enable automatic preparation. The guide is installed either way, and video requests can still prepare the tools on demand.
 
@@ -46,7 +46,7 @@ Capture the exact error and run `amicooked --version` and `amicooked status` whe
 
 Use the [Am I Cooked GitHub repository](https://github.com/udaysinghkanwar/amicooked) to trace errors and find supported fixes. Read the source at the tag for the installed version (for example, `v0.1.14`). If you find a bug, prepare minimal steps to reproduce it with secrets removed and propose a patch for review.
 
-For Gemini, `amicooked doctor --live` checks school access. If running inside a Gemini sandbox home such as `.gemini/users/…`, have the student run the regular installer from their Mac Terminal. Windows users need [Antigravity CLI](https://antigravity.google/docs/cli-getting-started). The standalone Windows Gemini app, legacy Gemini CLI, and web or phone chats are outside this setup flow.
+For Gemini on Mac, ask in a **Task**. Regular Gemini chats don't use Am I Cooked. `amicooked doctor --live` checks school access. If running inside a Gemini sandbox home such as `.gemini/users/…`, have the student run the regular installer from their Mac Terminal. Windows users need [Antigravity CLI](https://antigravity.google/docs/cli-getting-started). The standalone Windows Gemini app, legacy Gemini CLI, and web or phone chats are outside this setup flow.
 
 ## Other local AI clients
 
