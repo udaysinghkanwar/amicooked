@@ -4,6 +4,8 @@ Ask your AI if you're cooked. Am I Cooked connects supported local Claude, ChatG
 
 It runs on your own computer. You sign in to your school in a normal browser window; your password never touches anything else.
 
+https://github.com/user-attachments/assets/0ca1e493-fabb-40b9-be00-d10ff7ac5c89
+
 ## Install
 
 ### Terminal or PowerShell
@@ -44,11 +46,13 @@ Otherwise, show me the command to run. Guide me through signing in on
 my school's website and checking that my connected AI app can see my courses.
 ```
 
-Gemini works with the Mac app and its bundled CLI, or with [Antigravity CLI](https://antigravity.google/docs/cli-getting-started) on Windows. See the [school list](#schools) and [setup guide](skill/references/setup.md) for compatibility and troubleshooting.
+### Supported apps on macOS and Windows
 
-## Demo
+- **ChatGPT desktop** (Work or Codex)
+- **Claude Desktop** and **Claude Code**
+- **Gemini** (Task or Antigravity on macOS, [Antigravity CLI](https://antigravity.google/docs/getting-started?tab=cli) on Windows)
 
-https://github.com/user-attachments/assets/0ca1e493-fabb-40b9-be00-d10ff7ac5c89
+See the [school list](#schools) and [setup guide](skill/references/setup.md) for compatibility and troubleshooting.
 
 ## What you can ask
 
@@ -102,9 +106,7 @@ Custom schools do not need a preset: paste the Brightspace hostname, a course/ho
 
 ## ChatGPT and Codex
 
-Choose **ChatGPT desktop (Codex)** in setup or run `amicooked setup --clients chatgpt-desktop`. Restart the app, switch to **Codex**, and start a chat that runs on **This computer**. Setup configures the shared local MCP server for the desktop app and Codex CLI.
-
-ChatGPT Work uses separate workspace configuration. The public installer supports the local Codex connection. See [OpenAI’s developer settings](https://learn.chatgpt.com/docs/developer-settings#developer-settings) for the distinction.
+Choose **ChatGPT desktop (Codex)** in setup or run `amicooked setup --clients chatgpt-desktop`. Restart the app, then ask in **Work** or start a **Codex** chat on **This computer**. Setup also configures the Codex CLI.
 
 ## Commands
 
