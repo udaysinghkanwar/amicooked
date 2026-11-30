@@ -46,6 +46,10 @@ my school's website and checking that my connected AI app can see my courses.
 
 Gemini works with the Mac app and its bundled CLI, or with [Antigravity CLI](https://antigravity.google/docs/cli-getting-started) on Windows. See the [school list](#schools) and [setup guide](skill/references/setup.md) for compatibility and troubleshooting.
 
+## Demo
+
+https://github.com/user-attachments/assets/0ca1e493-fabb-40b9-be00-d10ff7ac5c89
+
 ## What you can ask
 
 - "Am I cooked this week?"
