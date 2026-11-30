@@ -6,7 +6,9 @@ It runs on your own computer. You sign in to your school in a normal browser win
 
 ## Install
 
-1. Open **Terminal** on Mac (press ⌘ Space and search Terminal), or **PowerShell** on Windows (search in Start).
+### Terminal or PowerShell
+
+1. Open **Terminal** on macOS or Linux, or **PowerShell** on Windows.
 2. Paste the matching command below and press Enter.
 3. Choose your school and AI app. Sign in only on your school’s page. Follow the printed next step, reopen the connected AI app if asked, then ask **am I cooked?** there.
 
@@ -22,11 +24,31 @@ Windows (PowerShell):
 irm https://amicooked-mcp.vercel.app/install.ps1 | iex
 ```
 
-If your current AI chat cannot run local commands, run the installer yourself using these steps. A coding AI with local access, such as Claude Code or Codex, is optional. An ordinary web or phone chat does not install software on your computer.
+### npx (Node.js 22+)
 
-If the normal installer fails and you already have Node.js 22+, use `npx -y amicooked@0 setup`. Include the original error when asking for help.
+Run this in your terminal and follow the same setup steps.
 
-Gemini works with the Mac app and its bundled CLI, or with [Antigravity CLI](https://antigravity.google/docs/cli-getting-started) on Windows. All supported apps use the same installer. See the [setup guide](skill/references/setup.md) for commands and troubleshooting.
+```sh
+npx -y amicooked@0 setup
+```
+
+### Install with a prompt
+
+Paste this into a local coding agent such as Codex or Claude Code.
+
+```text
+Help me install Am I Cooked on my computer using this setup guide:
+https://amicooked-mcp.vercel.app/references/setup.md
+Run the installer for my OS if you have access to my computer.
+Otherwise, show me the command to run. Guide me through signing in on
+my school's website and checking that my connected AI app can see my courses.
+```
+
+Gemini works with the Mac app and its bundled CLI, or with [Antigravity CLI](https://antigravity.google/docs/cli-getting-started) on Windows. See the [school list](#schools) and [setup guide](skill/references/setup.md) for compatibility and troubleshooting.
+
+## Demo
+
+https://github.com/user-attachments/assets/0ca1e493-fabb-40b9-be00-d10ff7ac5c89
 
 ## What you can ask
 
