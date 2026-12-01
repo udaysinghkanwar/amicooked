@@ -57,21 +57,77 @@ fi
 
 tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
-say "Downloading Am I Cooked ($os-$arch)..."
 # A download that stalls (under 10 KB/s for 30 seconds) is dropped and retried, so a dead connection
 # can't leave the installer waiting forever
 fetch() { curl -fsSL --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$1" -o "$2"; }
-# In a terminal the binary download shows a progress bar, so a slow connection doesn't look stuck. curl's own
-# error message then prints above the bar instead of being captured.
-if [ -t 2 ]; then
-  # Keep the bar to 60 columns: a terminal that reports a wider window than it shows would wrap a full-width
-  # bar onto a new line on every update
+
+# In a terminal, the binary download draws a thin progress line so a slow connection doesn't look stuck:
+#   Downloading Am I Cooked  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━  43% · 38 of 88 MB
+# curl downloads quietly in the background while the line is redrawn from the file's size. Agents, CI and
+# other non-terminal runs get the plain one-line message instead.
+show_progress() {
+  [ -t 2 ] && [ "${TERM:-dumb}" != dumb ] || return 1
+  case "${LC_ALL:-${LC_CTYPE:-${LANG:-}}}" in *[Uu][Tt][Ff]-8* | *[Uu][Tt][Ff]8*) line_char="━"; sep="·" ;; *) line_char="-"; sep="-" ;; esac
+  if [ -z "${NO_COLOR:-}" ]; then
+    on="$(printf '\033[38;5;216m')"; off="$(printf '\033[38;5;238m')"; dim="$(printf '\033[2m')"; ok="$(printf '\033[32m')"; reset="$(printf '\033[0m')"
+  else
+    on=""; off=""; dim=""; ok=""; reset=""
+  fi
+  return 0
+}
+
+mb() { awk -v b="$1" 'BEGIN { printf "%d", b / 1048576 + 0.5 }'; }
+
+draw_line() { # $1 bytes so far, $2 total bytes (0 when unknown), $3 bar width
+  so_far="$(mb "$1")"
+  if [ "$2" -gt 0 ]; then
+    pct=$(( $1 * 100 / $2 )); [ "$pct" -gt 100 ] && pct=100
+    filled=$(( $3 * pct / 100 ))
+    left=""; i=0; while [ "$i" -lt "$filled" ]; do left="$left$line_char"; i=$((i + 1)); done
+    right=""; while [ "$i" -lt "$3" ]; do right="$right$line_char"; i=$((i + 1)); done
+    printf '\r\033[KDownloading Am I Cooked  %s%s%s%s%s  %s%s%% %s %s of %s MB%s' \
+      "$on" "$left" "$off" "$right" "$reset" "$dim" "$pct" "$sep" "$so_far" "$(mb "$2")" "$reset" >&2
+  else
+    printf '\r\033[KDownloading Am I Cooked  %s%s MB%s' "$dim" "$so_far" "$reset" >&2
+  fi
+}
+
+download_with_progress() { # $1 url, $2 file
+  # The release redirects to GitHub's file host; the last Content-Length is the binary's size
+  # (no size, as when the lookup fails, shows the MB downloaded so far instead of a bar)
+  headers="$(curl -fsIL --max-time 10 "$1" 2>/dev/null)" || headers=""
+  total="$(printf '%s\n' "$headers" | tr -d '\r' | awk 'tolower($1) == "content-length:" { n = $2 } END { print n + 0 }')"
   cols="$(tput cols 2>/dev/null || echo 80)"
   case "$cols" in '' | *[!0-9]*) cols=80 ;; esac
-  [ "$cols" -gt 60 ] && cols=60
-  COLUMNS="$cols" curl -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$base/$asset" -o "$tmp/$asset" ||
-    fail "Could not download Am I Cooked from $base. Check your connection to GitHub and rerun the installer."
+  width=$(( cols - 52 )); [ "$width" -gt 28 ] && width=28; [ "$width" -lt 8 ] && width=8
+  # curl runs in the foreground so Ctrl-C stops it; the line is drawn by a background loop that ends when the
+  # download finishes or the installer exits
+  (
+    while [ ! -f "$tmp/.downloaded" ] && kill -0 "$$" 2>/dev/null; do
+      size=$( { wc -c <"$2" | tr -d ' '; } 2>/dev/null || true)
+      draw_line "${size:-0}" "$total" "$width"
+      sleep 0.2
+    done
+  ) &
+  drawer=$!
+  status=0
+  fetch "$1" "$2" 2>"$tmp/download-error" || status=$?
+  : >"$tmp/.downloaded"
+  wait "$drawer" 2>/dev/null || true
+  if [ "$status" -eq 0 ]; then
+    [ "$line_char" = "━" ] && tick="✓" || tick="OK"
+    printf '\r\033[K%s%s%s Downloaded Am I Cooked %s(%s MB)%s\n' "$ok" "$tick" "$reset" "$dim" "$(mb "$(wc -c <"$2" | tr -d ' ')")" "$reset" >&2
+  else
+    printf '\r\033[K' >&2
+  fi
+  return "$status"
+}
+
+if show_progress; then
+  download_with_progress "$base/$asset" "$tmp/$asset" ||
+    fail "Could not download Am I Cooked from $base. $(tail -n 1 "$tmp/download-error") Check your connection to GitHub and rerun the installer."
 else
+  say "Downloading Am I Cooked ($os-$arch)..."
   fetch "$base/$asset" "$tmp/$asset" 2>"$tmp/download-error" ||
     fail "Could not download Am I Cooked from $base. $(tail -n 1 "$tmp/download-error") Check your connection to GitHub and rerun the installer."
 fi
