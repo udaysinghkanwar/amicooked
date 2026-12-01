@@ -33,7 +33,27 @@ try {
   New-Item -ItemType Directory -Path $Tmp | Out-Null
   $NextStep = "Check your connection to GitHub and rerun the installer."
   Write-Host "Downloading Am I Cooked (windows-x64)..."
-  Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Asset" -OutFile (Join-Path $Tmp $Asset)
+  # Windows 10 and 11 include curl.exe, which shows a progress bar without slowing the download the way
+  # Invoke-WebRequest's progress does. Fall back to a quiet Invoke-WebRequest if it's missing or fails.
+  $Curl = Get-Command curl.exe -CommandType Application -ErrorAction SilentlyContinue
+  $Downloaded = $false
+  if ($Curl -and -not [Console]::IsErrorRedirected) {
+    # Keep the bar to 60 columns so a narrow or misreported window doesn't wrap it on every update
+    $PreviousColumns = $env:COLUMNS
+    $env:COLUMNS = "60"
+    try {
+      & $Curl.Source -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$Base/$Asset" -o (Join-Path $Tmp $Asset)
+      $Downloaded = $LASTEXITCODE -eq 0
+    } catch {
+      # PowerShell 7.4+ can turn curl's non-zero exit into an error; fall back to Invoke-WebRequest instead
+      $Downloaded = $false
+    } finally {
+      $env:COLUMNS = $PreviousColumns
+    }
+  }
+  if (-not $Downloaded) {
+    Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Asset" -OutFile (Join-Path $Tmp $Asset)
+  }
   Invoke-WebRequest -UseBasicParsing -Uri "$Base/SHA256SUMS" -OutFile (Join-Path $Tmp "SHA256SUMS")
 
   $Expected = (Get-Content (Join-Path $Tmp "SHA256SUMS") | Where-Object { $_ -match " $([regex]::Escape($Asset))$" }) -replace "\s.*$", ""
