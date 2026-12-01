@@ -64,7 +64,12 @@ fetch() { curl -fsSL --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 
 # In a terminal the binary download shows a progress bar, so a slow connection doesn't look stuck. curl's own
 # error message then prints above the bar instead of being captured.
 if [ -t 2 ]; then
-  curl -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$base/$asset" -o "$tmp/$asset" ||
+  # Keep the bar to 60 columns: a terminal that reports a wider window than it shows would wrap a full-width
+  # bar onto a new line on every update
+  cols="$(tput cols 2>/dev/null || echo 80)"
+  case "$cols" in '' | *[!0-9]*) cols=80 ;; esac
+  [ "$cols" -gt 60 ] && cols=60
+  COLUMNS="$cols" curl -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$base/$asset" -o "$tmp/$asset" ||
     fail "Could not download Am I Cooked from $base. Check your connection to GitHub and rerun the installer."
 else
   fetch "$base/$asset" "$tmp/$asset" 2>"$tmp/download-error" ||
