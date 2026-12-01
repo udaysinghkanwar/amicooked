@@ -62,7 +62,7 @@ trap 'rm -rf "$tmp"' EXIT
 fetch() { curl -fsSL --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$1" -o "$2"; }
 
 # In a terminal, the binary download draws a thin progress line so a slow connection doesn't look stuck:
-#   Downloading Am I Cooked  ━━━━━━━━━━━━━━━━━━━━━━━━━━━━  43% · 38 of 88 MB
+#   Downloading  ━━━━━━━━━━━━━━━━  43% · 38/88 MB
 # curl downloads quietly in the background while the line is redrawn from the file's size. Agents, CI and
 # other non-terminal runs get the plain one-line message instead.
 show_progress() {
@@ -85,21 +85,25 @@ draw_line() { # $1 bytes so far, $2 total bytes (0 when unknown), $3 bar width
     filled=$(( $3 * pct / 100 ))
     left=""; i=0; while [ "$i" -lt "$filled" ]; do left="$left$line_char"; i=$((i + 1)); done
     right=""; while [ "$i" -lt "$3" ]; do right="$right$line_char"; i=$((i + 1)); done
-    printf '\r\033[KDownloading Am I Cooked  %s%s%s%s%s  %s%s%% %s %s of %s MB%s' \
+    printf '\r\033[KDownloading  %s%s%s%s%s  %s%s%% %s %s/%s MB%s' \
       "$on" "$left" "$off" "$right" "$reset" "$dim" "$pct" "$sep" "$so_far" "$(mb "$2")" "$reset" >&2
   else
-    printf '\r\033[KDownloading Am I Cooked  %s%s MB%s' "$dim" "$so_far" "$reset" >&2
+    printf '\r\033[KDownloading  %s%s MB%s' "$dim" "$so_far" "$reset" >&2
   fi
 }
 
 download_with_progress() { # $1 url, $2 file
-  # The release redirects to GitHub's file host; the last Content-Length is the binary's size
+  # Say something straight away: the size lookup below can take a few seconds on a slow connection
+  printf 'Downloading Am I Cooked...' >&2
+  # The release redirects to GitHub's file host; the final response's Content-Length is the binary's size
   # (no size, as when the lookup fails, shows the MB downloaded so far instead of a bar)
   headers="$(curl -fsIL --max-time 10 "$1" 2>/dev/null)" || headers=""
-  total="$(printf '%s\n' "$headers" | tr -d '\r' | awk 'tolower($1) == "content-length:" { n = $2 } END { print n + 0 }')"
-  cols="$(tput cols 2>/dev/null || echo 80)"
-  case "$cols" in '' | *[!0-9]*) cols=80 ;; esac
-  width=$(( cols - 52 )); [ "$width" -gt 28 ] && width=28; [ "$width" -lt 8 ] && width=8
+  total="$(printf '%s\n' "$headers" | tr -d '\r' | awk '/^HTTP\// { n = 0 } tolower($1) == "content-length:" { n = $2 } END { print n + 0 }')"
+  # Ask the terminal itself: stdin is the piped script and stdout may be captured, so tput can't see the window
+  cols="$( { stty size </dev/tty | cut -d' ' -f2; } 2>/dev/null || true)"
+  case "$cols" in '' | 0 | *[!0-9]*) cols=80 ;; esac
+  # The line is about 30 characters plus the bar; keep it short so narrow windows don't wrap it
+  width=$(( cols - 32 )); [ "$width" -gt 16 ] && width=16; [ "$width" -lt 6 ] && width=6
   # curl runs in the foreground so Ctrl-C stops it; the line is drawn by a background loop that ends when the
   # download finishes or the installer exits
   (
