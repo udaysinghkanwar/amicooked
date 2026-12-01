@@ -41,9 +41,15 @@ try {
     # Keep the bar to 60 columns so a narrow or misreported window doesn't wrap it on every update
     $PreviousColumns = $env:COLUMNS
     $env:COLUMNS = "60"
-    & $Curl.Source -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$Base/$Asset" -o (Join-Path $Tmp $Asset)
-    $Downloaded = $LASTEXITCODE -eq 0
-    $env:COLUMNS = $PreviousColumns
+    try {
+      & $Curl.Source -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$Base/$Asset" -o (Join-Path $Tmp $Asset)
+      $Downloaded = $LASTEXITCODE -eq 0
+    } catch {
+      # PowerShell 7.4+ can turn curl's non-zero exit into an error; fall back to Invoke-WebRequest instead
+      $Downloaded = $false
+    } finally {
+      $env:COLUMNS = $PreviousColumns
+    }
   }
   if (-not $Downloaded) {
     Invoke-WebRequest -UseBasicParsing -Uri "$Base/$Asset" -OutFile (Join-Path $Tmp $Asset)
