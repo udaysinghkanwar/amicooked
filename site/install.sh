@@ -61,8 +61,15 @@ say "Downloading Am I Cooked ($os-$arch)..."
 # A download that stalls (under 10 KB/s for 30 seconds) is dropped and retried, so a dead connection
 # can't leave the installer waiting forever
 fetch() { curl -fsSL --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$1" -o "$2"; }
-fetch "$base/$asset" "$tmp/$asset" 2>"$tmp/download-error" ||
-  fail "Could not download Am I Cooked from $base. $(tail -n 1 "$tmp/download-error") Check your connection to GitHub and rerun the installer."
+# In a terminal the binary download shows a progress bar, so a slow connection doesn't look stuck. curl's own
+# error message then prints above the bar instead of being captured.
+if [ -t 2 ]; then
+  curl -fL --progress-bar --retry 3 --retry-delay 2 --speed-limit 10240 --speed-time 30 "$base/$asset" -o "$tmp/$asset" ||
+    fail "Could not download Am I Cooked from $base. Check your connection to GitHub and rerun the installer."
+else
+  fetch "$base/$asset" "$tmp/$asset" 2>"$tmp/download-error" ||
+    fail "Could not download Am I Cooked from $base. $(tail -n 1 "$tmp/download-error") Check your connection to GitHub and rerun the installer."
+fi
 fetch "$base/SHA256SUMS" "$tmp/SHA256SUMS" 2>"$tmp/download-error" ||
   fail "Could not verify the download because SHA256SUMS could not be fetched. $(tail -n 1 "$tmp/download-error") Check your connection and rerun the installer."
 
