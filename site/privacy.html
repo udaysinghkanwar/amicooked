@@ -15,7 +15,7 @@
   <main id="main" class="wrap privacy-content">
     <a class="privacy-back" href="./">← Am I Cooked</a>
     <h1>Privacy</h1>
-    <p class="privacy-date">Last updated November 27, 2026.</p>
+    <p class="privacy-date">Last updated December 1, 2026.</p>
     <p class="privacy-summary">Your course connection runs on your computer. We do not collect your school password or store your course content on our application servers. Optional update emails and limited usage counts are separate, as explained below.</p>
 
     <section aria-labelledby="local-data">
@@ -42,7 +42,7 @@
     <section aria-labelledby="website-services">
       <h2 id="website-services">Website and service providers</h2>
       <p>The landing page loads Vercel Web Analytics and records aggregate install-command copy and setup-prompt-open counts. These website counts are separate from the app’s telemetry settings. We do not set advertising cookies in our own website code.</p>
-      <p>Vercel hosts the website and signup API; Upstash Redis stores signup records and counters. Requests also expose normal network information, including an IP address, to hosting providers. The signup endpoint uses a salted hash of the date and IP address for abuse prevention; that rate-limit key expires after 24 hours. It does not save the raw IP address in the signup record. Providers may maintain their own operational or security logs.</p>
+      <p>Vercel hosts the website and signup API; Upstash Redis stores signup records and counters. Twice a month, a backup of those records, including email addresses, is saved to a private GitHub repository that only the maintainers can access. Only the latest backup is kept, so an address removed from our records leaves the backup by the next one. Requests also expose normal network information, including an IP address, to hosting providers. The signup endpoint uses a salted hash of the date and IP address for abuse prevention; that rate-limit key expires after 24 hours. It does not save the raw IP address in the signup record. Providers may maintain their own operational or security logs.</p>
       <p>Installers and updates download software from services such as GitHub and npm. AI services, school systems and any enabled tunnel providers have their own privacy policies. Providers may process information outside Canada, depending on their infrastructure and configuration, where different laws may apply.</p>
     </section>
 

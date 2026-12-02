@@ -146,7 +146,7 @@ npm run stats        # downloads, setups, manual/automatic upgrades, repo traffi
 
 `skill/` contains the agent skill and its on-demand references. `npm run sync:skill` updates the skill router from `src/feature-catalog.json`, embeds the full folder in `src/skill.ts`, and copies the skill and installers into `site/`. npm packages and standalone binaries carry the same files, so installs do not fetch loose skill files from `main`. To add a feature, add its reference and an entry in `src/feature-catalog.json`, then sync, test and release them together.
 
-`npm run stats` retains existing counters and adds upgrade totals, manual/automatic counts and version transitions. Counters are best effort, not unique-user counts or proof that a running session reloaded. GitHub checksum downloads include native installers and updaters. CSV upgrade columns are appended, preserving historical rows.
+`npm run stats` retains existing counters and adds upgrade totals, manual/automatic counts and version transitions. Counters are best effort, not unique-user counts or proof that a running session reloaded. GitHub checksum downloads include native installers and updaters. CSV upgrade columns are appended, preserving historical rows. On the 1st and 15th, the Stats workflow appends a row to `stats.csv` in the private `amicooked-stats` repo and replaces `backup.json` there (every database record, emails included, latest copy only).
 
 For source checkouts, update your branch with `git pull --ff-only`, `npm ci` and `npm run build`, then run `node dist/cli.js update` to refresh installed skills. The updater does not modify developer checkouts automatically.
 

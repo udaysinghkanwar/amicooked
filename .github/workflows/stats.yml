@@ -1,21 +1,29 @@
-# Every Monday, appends one line of numbers (installs, npm downloads, setups, repo traffic) to stats.csv on
-# the `stats` branch, so history builds up. GitHub only keeps repo traffic for 14 days.
-# Secrets: KV_REST_API_URL and KV_REST_API_READ_ONLY_TOKEN (from the Upstash integration on Vercel).
-# Optional STATS_TOKEN: a token with push access, needed for repo traffic.
+# On the 1st and 15th of each month, saves Am I Cooked's numbers to the private repo udaysinghkanwar/amicooked-stats:
+#   main branch:   stats.csv gains one line per run (installs, npm downloads, setups, copies, upgrades, repo traffic),
+#                  so history builds up. GitHub only keeps repo traffic for 14 days.
+#   backup branch: backup.json, every record in the stats database, email signups included. It is force-pushed as a
+#                  single commit, so only the latest copy exists and a deleted email leaves the backup at the next run.
+# The runs also keep the free Upstash database active (it is archived after 30 idle days).
+# Secrets: KV_REST_API_URL and KV_REST_API_READ_ONLY_TOKEN (from the Upstash integration on Vercel);
+# STATS_DEPLOY_KEY, a write deploy key for amicooked-stats; optional STATS_TOKEN, a token with push access to this
+# repo, needed for repo traffic.
 name: Stats
 
 on:
   schedule:
-    - cron: "0 13 * * 1"
+    - cron: "0 13 1,15 * *"
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
 
-# Two runs at once would both push to the stats branch, and the second push would fail
+# Two runs at once would both push to the stats repo, and the second push would fail
 concurrency:
   group: stats
   cancel-in-progress: false
+
+env:
+  STATS_REPO: git@github.com:udaysinghkanwar/amicooked-stats.git
 
 jobs:
   snapshot:
@@ -26,26 +34,54 @@ jobs:
         with:
           node-version: 22
 
-      - name: Check out the stats branch
+      - name: Set up access to the stats repo
+        env:
+          DEPLOY_KEY: ${{ secrets.STATS_DEPLOY_KEY }}
         run: |
-          if git fetch --depth=1 origin stats; then
-            git worktree add -B stats stats-branch FETCH_HEAD
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/stats_key
+          chmod 600 ~/.ssh/stats_key
+          ssh-keyscan github.com >> ~/.ssh/known_hosts 2>/dev/null
+          echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/stats_key -o IdentitiesOnly=yes" >> "$GITHUB_ENV"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Check out stats history
+        run: |
+          if git ls-remote --exit-code "$STATS_REPO" refs/heads/main >/dev/null; then
+            git clone --depth=1 --branch main "$STATS_REPO" stats-repo
           else
-            git worktree add --orphan -b stats stats-branch
+            git init -b main stats-repo
+            git -C stats-repo remote add origin "$STATS_REPO"
           fi
 
-      - name: Append this week's numbers
+      - name: Append this run's numbers
         env:
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
           KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
           KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
-        run: node scripts/stats.mjs --csv stats-branch/stats.csv
+        run: node scripts/stats.mjs --csv stats-repo/stats.csv
 
-      - name: Commit
-        working-directory: stats-branch
+      - name: Save stats history
+        working-directory: stats-repo
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add stats.csv
           git commit -m "stats: $(date -u +%F)"
-          git push origin stats
+          git push origin main
+
+      - name: Replace the full backup
+        env:
+          KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
+          KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
+        run: |
+          mkdir backup
+          node scripts/backup.mjs backup/backup.json
+          cd backup
+          git init -q -b backup
+          git add backup.json
+          git commit -q -m "backup: $(date -u +%F)"
+          git push --force "$STATS_REPO" backup
+
+      - name: Remove the key
+        if: always()
+        run: rm -f ~/.ssh/stats_key
