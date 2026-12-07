@@ -145,19 +145,22 @@ function canShareSetupLink() {
 let sharePending = false;
 shareSetup.hidden = !canShareSetupLink();
 const copySetup = document.getElementById('copy-setup');
-copySetup.textContent = 'Copy Setup Link';
-if (shareSetup.hidden) {
-  document.querySelector('.handoff-actions').append(copySetup);
-  document.querySelector('.utility-copy-separator').hidden = true;
-}
+// On a phone the install box shows only the command; "see all steps" adds Open Terminal and what comes after.
 const mobileInstallToggle = document.getElementById('mobile-install-toggle');
-const syncInstallToggle = () => mobileInstallToggle.setAttribute('aria-expanded', String(installDetails.open));
+const syncInstallToggle = () => {
+  const all = installDetails.classList.contains('show-all-steps');
+  mobileInstallToggle.setAttribute('aria-expanded', String(all));
+  mobileInstallToggle.textContent = all ? 'fewer steps' : 'see all steps';
+};
 mobileInstallToggle.addEventListener('click', () => {
   resetHandoffStatus();
-  installDetails.open = !installDetails.open;
+  // Close an open agent prompt or "Other ways" panel through its own button, so its state stays right.
+  if (installDetails.classList.contains('show-all-steps')) {
+    installDetails.querySelectorAll('.setup-links [aria-expanded="true"]').forEach((button) => button.click());
+  }
+  installDetails.classList.toggle('show-all-steps');
   syncInstallToggle();
 });
-installDetails.addEventListener('toggle', syncInstallToggle);
 shareSetup.addEventListener('click', async () => {
   if (sharePending) return;
   const action = resetHandoffStatus();
@@ -168,7 +171,7 @@ shareSetup.addEventListener('click', async () => {
     await navigator.share(setupShareData);
     showHandoffStatus(action, 'Setup link shared. Open it on your computer to get started.', true);
   } catch (error) {
-    if (error?.name !== 'AbortError') showHandoffStatus(action, 'Couldn’t share the link. Try Copy Setup Link instead.');
+    if (error?.name !== 'AbortError') showHandoffStatus(action, 'Couldn’t share the link. Try Copy setup link instead.');
   } finally {
     sharePending = false;
     shareSetup.disabled = false;
@@ -178,13 +181,12 @@ copySetup.addEventListener('click', async () => {
   const action = resetHandoffStatus();
   const copied = await copy(setupLink);
   showHandoffStatus(action, copied
-    ? 'Link copied. Send it to your computer and setup from there.'
+    ? 'Link copied. Open it on your laptop to set up.'
     : `Copy this link: ${setupLink}`, copied);
 });
-installDetails.open = !compactScreen.matches;
+installDetails.open = true;
 syncInstallToggle();
 compactScreen.addEventListener('change', () => {
-  installDetails.open = !compactScreen.matches;
   setPaused(reducedMotion);
   reserveHeight();
   restart(current);
