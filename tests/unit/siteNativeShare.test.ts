@@ -12,18 +12,16 @@ function fixture(navigator: { share?: ReturnType<typeof vi.fn>; canShare?: Retur
     hidden: false, disabled: false, textContent: "", addEventListener: vi.fn(), setAttribute: vi.fn(),
   });
   const status = { textContent: "" };
-  const actions = { append: vi.fn() };
   runInNewContext(code, {
     navigator, isSecureContext: secure, setupLink: payload.url, handoffStatus: status,
     setTimeout, clearTimeout, installDetails: { open: false, addEventListener: vi.fn() },
     document: {
       getElementById: (id: string) => buttons.get(id),
-      querySelector: (selector: string) => selector === ".handoff-actions" ? actions : undefined,
     },
   });
   const button = buttons.get("share-setup")!;
   const click = button.addEventListener.mock.calls.find(([event]) => event === "click")![1] as () => Promise<void>;
-  return { button, click, status, actions, copy: buttons.get("copy-setup")! };
+  return { button, click, status };
 }
 
 beforeEach(() => vi.useFakeTimers());
@@ -52,13 +50,12 @@ describe("native setup-link sharing", () => {
     expect(share).toHaveBeenCalledOnce();
   });
 
-  it.each(["missing", "insecure", "rejected", "throws"])("promotes Copy setup link when sharing is %s", (reason) => {
+  it.each(["missing", "insecure", "rejected", "throws"])("hides Share setup link when sharing is %s", (reason) => {
     const f = fixture({
       ...(reason !== "missing" && { share: vi.fn() }),
       canShare: reason === "throws" ? vi.fn(() => { throw new Error("Policy"); }) : vi.fn(() => reason !== "rejected"),
     }, reason !== "insecure");
     expect(f.button.hidden).toBe(true);
-    expect(f.actions.append).toHaveBeenCalledWith(f.copy);
   });
 
   it("ignores double taps until the native sheet closes", async () => {

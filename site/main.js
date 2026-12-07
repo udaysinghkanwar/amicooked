@@ -145,8 +145,6 @@ function canShareSetupLink() {
 let sharePending = false;
 shareSetup.hidden = !canShareSetupLink();
 const copySetup = document.getElementById('copy-setup');
-// Inside Instagram's and TikTok's browsers there is usually no share sheet, so the copy button leads.
-if (shareSetup.hidden) document.querySelector('.handoff-actions').append(copySetup);
 // On a phone the install box shows only the command; "see all steps" adds Open Terminal and what comes after.
 const mobileInstallToggle = document.getElementById('mobile-install-toggle');
 const syncInstallToggle = () => {
@@ -156,6 +154,10 @@ const syncInstallToggle = () => {
 };
 mobileInstallToggle.addEventListener('click', () => {
   resetHandoffStatus();
+  // Close an open agent prompt or "Other ways" panel through its own button, so its state stays right.
+  if (installDetails.classList.contains('show-all-steps')) {
+    installDetails.querySelectorAll('.setup-links [aria-expanded="true"]').forEach((button) => button.click());
+  }
   installDetails.classList.toggle('show-all-steps');
   syncInstallToggle();
 });
