@@ -13,18 +13,17 @@ function fixture(navigator: { share?: ReturnType<typeof vi.fn>; canShare?: Retur
   });
   const status = { textContent: "" };
   const actions = { append: vi.fn() };
-  const separator = { hidden: false };
   runInNewContext(code, {
     navigator, isSecureContext: secure, setupLink: payload.url, handoffStatus: status,
     setTimeout, clearTimeout, installDetails: { open: false, addEventListener: vi.fn() },
     document: {
       getElementById: (id: string) => buttons.get(id),
-      querySelector: (selector: string) => selector === ".handoff-actions" ? actions : separator,
+      querySelector: (selector: string) => selector === ".handoff-actions" ? actions : undefined,
     },
   });
   const button = buttons.get("share-setup")!;
   const click = button.addEventListener.mock.calls.find(([event]) => event === "click")![1] as () => Promise<void>;
-  return { button, click, status, actions, separator, copy: buttons.get("copy-setup")! };
+  return { button, click, status, actions, copy: buttons.get("copy-setup")! };
 }
 
 beforeEach(() => vi.useFakeTimers());
@@ -53,14 +52,13 @@ describe("native setup-link sharing", () => {
     expect(share).toHaveBeenCalledOnce();
   });
 
-  it.each(["missing", "insecure", "rejected", "throws"])("promotes Copy Setup Link when sharing is %s", (reason) => {
+  it.each(["missing", "insecure", "rejected", "throws"])("promotes Copy setup link when sharing is %s", (reason) => {
     const f = fixture({
       ...(reason !== "missing" && { share: vi.fn() }),
       canShare: reason === "throws" ? vi.fn(() => { throw new Error("Policy"); }) : vi.fn(() => reason !== "rejected"),
     }, reason !== "insecure");
     expect(f.button.hidden).toBe(true);
     expect(f.actions.append).toHaveBeenCalledWith(f.copy);
-    expect(f.separator.hidden).toBe(true);
   });
 
   it("ignores double taps until the native sheet closes", async () => {
@@ -87,7 +85,7 @@ describe("native setup-link sharing", () => {
     const f = fixture({ share: vi.fn().mockRejectedValue({ name: "NotAllowedError" }) });
     await f.click();
     vi.advanceTimersByTime(30000);
-    expect(f.status.textContent).toBe("Couldn’t share the link. Try Copy Setup Link instead.");
+    expect(f.status.textContent).toBe("Couldn’t share the link. Try Copy setup link instead.");
     expect(f.button.disabled).toBe(false);
   });
 });

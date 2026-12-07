@@ -576,3 +576,21 @@ h1 { background: linear-gradient(110deg, var(--ink) 20%, #F5C39A 65%, var(--acce
   .composer-text { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
   .composer-send { flex: none; }
 }
+
+/* Phones: say why first, show only the command, then the button that saves the link for the laptop. */
+.mobile-cta { display: none; }
+@media (max-width: 600px) {
+  .mobile-cta { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .mobile-cta .handoff-actions { margin-top: 4px; }
+  .mobile-cta .handoff-status { margin: 0 auto; max-width: 36ch; color: var(--raw); font-size: 0.8125rem; line-height: 1.5; text-align: center; }
+  .install-details[open] { border: 0; padding: 0; margin-top: 10px; }
+  .install-details:not(.show-all-steps) .install-steps > li:not(:nth-child(2)),
+  .install-details:not(.show-all-steps) .setup-links,
+  .install-details:not(.show-all-steps) .tab-panel,
+  .install-details:not(.show-all-steps) .setup-extras { display: none; }
+  .install-details:not(.show-all-steps) .install-steps { padding: 0; }
+  .install-details:not(.show-all-steps) .install-steps li { padding-left: 0; }
+  .install-details:not(.show-all-steps) .install-steps li::before { display: none; }
+  .install-details:not(.show-all-steps) .step-title { font-weight: 500; color: var(--muted); font-size: 0.8125rem; }
+  .install-details.show-all-steps .install-steps { border: 1px solid var(--rule); background: var(--raised); padding: 14px 12px; }
+}
