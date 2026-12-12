@@ -8,7 +8,7 @@
   The inline no-js script is allowed by its sha256 in vercel.json's CSP, so
   if it changes, update that hash too.
 -->
-<html lang="en" class="no-js" data-site-domain="amicooked-mcp.vercel.app">
+<html lang="en" class="no-js" data-site-domain="getamicooked.com">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -19,15 +19,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Am I cooked?">
   <meta property="og:description" content="Ask Claude, ChatGPT or Gemini. It reads your grades and deadlines, then tells you straight.">
-  <meta property="og:image" content="https://amicooked-mcp.vercel.app/og.png">
+  <meta property="og:image" content="https://getamicooked.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=50">
+  <link rel="stylesheet" href="./styles.css?v=51">
   <link rel="alternate" type="text/markdown" href="./SKILL.md" title="Setup instructions for AI agents">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
-  <script src="./main.js?v=35" defer></script>
+  <script src="./main.js?v=37" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
           <li><p class="step-title">Open Terminal</p><p class="step-hint">Press ⌘ + Space, type Terminal, then press Return.</p></li>
           <li><p class="step-title"><span class="desktop-copy">Paste this and press Return</span><span class="mobile-copy">Paste this in Terminal on your laptop</span></p>
             <div class="cmd">
-              <code id="cmd-mac">curl -fsSL https://<span data-domain>amicooked-mcp.vercel.app</span>/install.sh | sh</code>
+              <code id="cmd-mac">curl -fsSL https://<span data-domain>getamicooked.com</span>/install.sh | sh</code>
               <button class="icon-button" type="button" data-copy="cmd-mac" aria-label="Copy the Mac and Linux install command">
               <svg class="i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i-check" aria-hidden="true"><use href="#i-check"/></svg>
             </button>
@@ -65,7 +65,7 @@
           <li><p class="step-title">Open PowerShell</p><p class="step-hint">Press the Windows key, type PowerShell, then press Enter.</p></li>
           <li><p class="step-title"><span class="desktop-copy">Paste this and press Enter</span><span class="mobile-copy">Paste this in PowerShell on your laptop</span></p>
             <div class="cmd">
-              <code id="cmd-win">irm https://<span data-domain>amicooked-mcp.vercel.app</span>/install.ps1 | iex</code>
+              <code id="cmd-win">irm https://<span data-domain>getamicooked.com</span>/install.ps1 | iex</code>
               <button class="icon-button" type="button" data-copy="cmd-win" aria-label="Copy the Windows install command">
               <svg class="i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i-check" aria-hidden="true"><use href="#i-check"/></svg>
             </button>
@@ -85,8 +85,8 @@
             <code id="agent-prompt">Help me install Am I Cooked on my own computer. Never ask for my school password. Use my Mac, Windows or Linux OS if it is already known from this conversation or reliable information about my own computer; do not ask again. Otherwise ask which OS I use. Never infer my OS from your hosted sandbox. Begin the installation instructions with “Since you’re on [Mac/Windows/Linux], …”.
 
 Use only the matching installer, unchanged:
-Mac/Linux (Terminal): curl -fsSL https://<span data-domain>amicooked-mcp.vercel.app</span>/install.sh | sh
-Windows (PowerShell): irm https://<span data-domain>amicooked-mcp.vercel.app</span>/install.ps1 | iex
+Mac/Linux (Terminal): curl -fsSL https://<span data-domain>getamicooked.com</span>/install.sh | sh
+Windows (PowerShell): irm https://<span data-domain>getamicooked.com</span>/install.ps1 | iex
 
 If you cannot run commands on MY computer, do not try installing in a hosted sandbox or stop at “I can’t.” Say “Since you’re on [OS], you can still install it yourself:” and give these steps for my OS:
 1. Open Terminal on Mac (press ⌘ + Space, type Terminal, press Return) or PowerShell on Windows (press Windows, type PowerShell, press Enter). On Linux, open the terminal app. Show only my OS’s instructions.
@@ -94,7 +94,7 @@ If you cannot run commands on MY computer, do not try installing in a hosted san
 3. Follow setup’s next step, reopen the selected AI app if requested, and ask “am I cooked?” there. Use this chat only if it is connected.
 
 If you can run commands on my computer, run the normal installer and guide the same steps. Do not add flags, environment variables or custom commands. If it fails, ask for the error without passwords/tokens; offer npx -y amicooked@0 setup only if Node.js 22+ is installed. Mention Claude Code or Codex as optional help only AFTER giving the manual steps. Never claim success from a sandbox install or from instructions alone; verify course access in the connected AI.
-Guide: https://<span data-domain>amicooked-mcp.vercel.app</span>/references/setup.md</code>
+Guide: https://<span data-domain>getamicooked.com</span>/references/setup.md</code>
             <button class="icon-button" type="button" data-copy="agent-prompt" aria-label="Copy the setup prompt for your coding agent">
               <svg class="i-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="i-check" aria-hidden="true"><use href="#i-check"/></svg>
             </button>
@@ -119,18 +119,24 @@ Guide: https://<span data-domain>amicooked-mcp.vercel.app</span>/references/setu
           </div>
         </details>
         <div class="mobile-cta">
-          <div class="handoff-actions js-only">
-            <button class="handoff-primary" id="share-setup" type="button" hidden>Share setup link</button>
-            <button class="handoff-secondary" id="copy-setup" type="button">Copy setup link</button>
+          <form class="email-link js-only" id="email-link" novalidate>
+            <input id="email-link-input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" aria-label="Your email" required>
+            <p class="email-link-error" id="email-link-error" role="alert"></p>
+            <button class="email-link-send" id="email-link-send" type="submit">Email me the setup link</button>
+            <p class="email-link-note">Setup is on your laptop. Free, takes 2 minutes.</p>
+          </form>
+          <div class="email-link-sent" id="email-link-sent" role="status" hidden>
+            <p class="email-link-sent-title">Sent. Open it on your laptop.</p>
+            <button class="text-button" id="email-link-updates" type="button">Also get occasional updates</button>
           </div>
-          <p class="handoff-status" id="handoff-status" role="status" aria-live="polite"></p>
           <div class="mobile-utilities">
-            <span class="utility-text">Free</span>
-            <span aria-hidden="true">·</span>
-            <span class="utility-text">open source</span>
+            <button class="text-button js-only" id="show-command" type="button" aria-controls="computer-install" aria-expanded="false">On your laptop? Show the command</button>
             <span class="js-only" aria-hidden="true">·</span>
+            <button class="text-button js-only" id="copy-setup" type="button">Copy link</button>
+            <button class="text-button js-only" id="share-setup" type="button" hidden>Share link</button>
             <button class="text-button js-only" id="mobile-install-toggle" type="button" aria-expanded="false">see all steps</button>
           </div>
+          <p class="handoff-status" id="handoff-status" role="status" aria-live="polite"></p>
         </div>
 
       </div>

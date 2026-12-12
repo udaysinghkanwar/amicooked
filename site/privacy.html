@@ -1,6 +1,6 @@
 <!doctype html>
 <!-- Keep this notice aligned with signup, telemetry, website analytics and remote-connection code. -->
-<html lang="en" data-site-domain="amicooked-mcp.vercel.app">
+<html lang="en" data-site-domain="getamicooked.com">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,7 @@
   <main id="main" class="wrap privacy-content">
     <a class="privacy-back" href="./">← Am I Cooked</a>
     <h1>Privacy</h1>
-    <p class="privacy-date">Last updated December 1, 2026.</p>
+    <p class="privacy-date">Last updated December 12, 2026.</p>
     <p class="privacy-summary">Your course connection runs on your computer. We do not collect your school password or store your course content on our application servers. Optional update emails and limited usage counts are separate, as explained below.</p>
 
     <section aria-labelledby="local-data">
@@ -25,9 +25,15 @@
       <p>Local software does not mean offline AI. Course information returned to Claude, ChatGPT, Gemini or another connected service may be processed and retained by that provider under its policies and your account settings. If you enable a remote connection, requests can pass through Cloudflare tunnel infrastructure; our provisioning service stores tunnel identifiers, creation/last-active times and connection-management records. Those records are separate from course content.</p>
     </section>
 
+    <section aria-labelledby="setup-link-email">
+      <h2 id="setup-link-email">Emailing yourself the setup link</h2>
+      <p>On a phone, you can enter your email to get the setup link for your laptop. We send one email with the public setup link and do not add the address to any list or store it in our records. Resend, our email provider, processes the address to deliver the message and keeps its own delivery logs.</p>
+      <p>To prevent abuse, we keep salted hashes of the date with your IP address and with the email address. They expire after 24 hours and cannot be read back as the address. We also count how many links are sent each day. After the email is sent, you can separately choose “Also get occasional updates”, which joins the update list described below with the source recorded as the website.</p>
+    </section>
+
     <section aria-labelledby="email-updates">
       <h2 id="email-updates">Optional emails about updates</h2>
-      <p>If you enter your email at the optional setup prompt, we may email you about Am I Cooked releases, new features, fixes and other product updates. An email address is not required to install or use Am I Cooked. Enter <code>N/A</code> or <code>NA</code>, in any letter case, to continue without joining the email list.</p>
+      <p>If you enter your email at the optional setup prompt, or choose updates after emailing yourself the setup link, we may email you about Am I Cooked releases, new features, fixes and other product updates. An email address is not required to install or use Am I Cooked. Enter <code>N/A</code> or <code>NA</code>, in any letter case, to continue without joining the email list.</p>
       <p>We store your normalized email address, signup time, setup source, app version and the identifier for the prompt you were shown. We use the address for Am I Cooked updates, not advertising for other products, and do not sell it. Service providers may process it to host the list or deliver messages.</p>
       <p>You can withdraw from update emails or request access, correction or deletion using the private contact options below. Any product-update email we send must identify the sender, include contact information and offer a working, free way to unsubscribe. Requests to stop update emails will be honoured within 10 business days. Signup storage exists today; this app does not currently include an email-delivery or automated unsubscribe service.</p>
     </section>
@@ -42,7 +48,7 @@
     <section aria-labelledby="website-services">
       <h2 id="website-services">Website and service providers</h2>
       <p>The landing page loads Vercel Web Analytics and records aggregate install-command copy and setup-prompt-open counts. These website counts are separate from the app’s telemetry settings. We do not set advertising cookies in our own website code.</p>
-      <p>Vercel hosts the website and signup API; Upstash Redis stores signup records and counters. Twice a month, a backup of those records, including email addresses, is saved to a private GitHub repository that only the maintainers can access. Only the latest backup is kept, so an address removed from our records leaves the backup by the next one. Requests also expose normal network information, including an IP address, to hosting providers. The signup endpoint uses a salted hash of the date and IP address for abuse prevention; that rate-limit key expires after 24 hours. It does not save the raw IP address in the signup record. Providers may maintain their own operational or security logs.</p>
+      <p>Vercel hosts the website and its APIs; Upstash Redis stores signup records and counters; Resend delivers emailed setup links. Twice a month, a backup of those records, including email addresses, is saved to a private GitHub repository that only the maintainers can access. Only the latest backup is kept, so an address removed from our records leaves the backup by the next one. Requests also expose normal network information, including an IP address, to hosting providers. The signup endpoint uses a salted hash of the date and IP address for abuse prevention; that rate-limit key expires after 24 hours. It does not save the raw IP address in the signup record. Providers may maintain their own operational or security logs.</p>
       <p>Installers and updates download software from services such as GitHub and npm. AI services, school systems and any enabled tunnel providers have their own privacy policies. Providers may process information outside Canada, depending on their infrastructure and configuration, where different laws may apply.</p>
     </section>
 
@@ -59,7 +65,7 @@
 
     <section aria-labelledby="project-maintainers">
       <h2 id="project-maintainers">Project and maintainers</h2>
-      <p><a href="https://amicooked-mcp.vercel.app/">Am I Cooked website</a> <span aria-hidden="true">·</span> <a href="https://github.com/udaysinghkanwar/amicooked">Project GitHub repository</a></p>
+      <p><a href="https://getamicooked.com/">Am I Cooked website</a> <span aria-hidden="true">·</span> <a href="https://github.com/udaysinghkanwar/amicooked">Project GitHub repository</a></p>
       <ul class="maintainer-list">
         <li><strong>Uday Kanwar</strong> — <a href="https://www.linkedin.com/in/uday-kanwar/">LinkedIn</a> <span aria-hidden="true">·</span> <a href="https://github.com/udaysinghkanwar">GitHub</a></li>
         <li><strong>Sachin Gupta</strong> — <a href="https://www.linkedin.com/in/sachin-ved-gupta/">LinkedIn</a> <span aria-hidden="true">·</span> <a href="https://github.com/SachinVedGupta">GitHub</a></li>

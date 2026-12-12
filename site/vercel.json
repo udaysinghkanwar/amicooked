@@ -1,6 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/((?!api/|install\\.sh$|install\\.ps1$|SKILL\\.md$|llms\\.txt$|references/|og\\.png$).*)",
+      "has": [{ "type": "host", "value": "amicooked-mcp.vercel.app" }],
+      "destination": "https://getamicooked.com/$1",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "www.getamicooked.com" }],
+      "destination": "https://getamicooked.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

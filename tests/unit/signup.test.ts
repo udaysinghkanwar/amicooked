@@ -302,3 +302,13 @@ describe("anonymous signup storage", () => {
     expect((await handle(post(anonymous()), env, async () => { throw new Error("offline"); })).status).toBe(502);
   });
 });
+
+describe("website signups after emailing the setup link", () => {
+  it("records them with the site-link source", async () => {
+    const redis = fakeRedis();
+    const now = new Date("2026-12-12T12:00:00Z");
+    const res = await handle(post({ email: "Student@School.ca", consent: "2026-12-12-site-link" }), env, redis.fetchImpl, now);
+    expect(res.status).toBe(204);
+    expect(JSON.parse(redis.hash.get("student@school.ca")!)).toEqual({ at: now.toISOString(), src: "site-link", consent: "2026-12-12-site-link", v: null });
+  });
+});
