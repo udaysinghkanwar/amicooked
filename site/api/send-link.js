@@ -28,14 +28,15 @@ Setup page: ${SETUP_URL}
 
 You got this because you asked for it on getamicooked.com. Nothing else will be sent unless you signed up for updates.`;
 
-// Site colours. Every background is also a background-image: the Gmail app inverts dark emails in dark mode
+// Site colours. Orange is used only as text and outlines on dark, the one combination the blend layers keep intact.
+// Every background is also a background-image: the Gmail app inverts dark emails in dark mode
 // but leaves background images alone. Text sits in the two blend layers below, which undo that inversion in Gmail
 // and change nothing anywhere else (screen and difference with black are both no-ops).
-const C = { bg: "#0E0C0B", glow: "#3B2213", card: "#171412", rule: "#3A332F", ink: "#F4F1EC", soft: "#D9D4CC", muted: "#A39E97", accent: "#F3A36A", accentInk: "#21130B" };
+const C = { bg: "#0E0C0B", glow: "#3B2213", card: "#171412", rule: "#3A332F", ink: "#F4F1EC", soft: "#D9D4CC", muted: "#A39E97", accent: "#F3A36A" };
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif";
 const fill = (color) => `bgcolor="${color}" style="background-color:${color};background-image:linear-gradient(${color},${color})`;
 const text = (html) => `<div class="gb-s"><div class="gb-d">${html}</div></div>`;
-const step = (n, title, body) => `<tr><td width="34" style="vertical-align:top;padding:0 0 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="26" height="26" align="center" ${fill(C.accent)};border-radius:13px">${text(`<span style="font:700 13px/26px ${FONT};color:${C.accentInk}">${n}</span>`)}</td></tr></table></td><td style="vertical-align:top;padding:2px 0 22px 10px">${text(`<p style="margin:0 0 6px;font:700 16px/1.3 ${FONT};color:${C.ink}">${title}</p>`)}${body}</td></tr>`;
+const step = (n, title, body) => `<tr><td width="34" style="vertical-align:top;padding:0 0 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="24" height="24" align="center" ${fill(C.card)};border:1.5px solid ${C.accent};border-radius:13px">${text(`<span style="font:700 13px/24px ${FONT};color:${C.accent}">${n}</span>`)}</td></tr></table></td><td style="vertical-align:top;padding:2px 0 22px 10px">${text(`<p style="margin:0 0 6px;font:700 16px/1.3 ${FONT};color:${C.ink}">${title}</p>`)}${body}</td></tr>`;
 // The URL inside a command is our own quiet link, so mail apps don't restyle it as a blue autolink. Copying still gives the plain command.
 const code = (label, command) => {
   const [before, url, after] = command.split(/(https:\/\/\S+)/);
@@ -55,7 +56,7 @@ ${step(1, "Open Terminal", muted("Mac: press ⌘ + Space, type Terminal, press R
 ${step(2, "Paste this and press Return", code("Mac or Linux", MAC_COMMAND) + code("Windows", WINDOWS_COMMAND))}
 ${step(3, "Choose your school and AI app", muted(`Sign in on your school’s page. Then ask your AI’s desktop app: <span style="color:${C.soft}">“am I cooked?”</span>`))}
 </table>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:4px"><tr><td ${fill(C.accent)};border-radius:12px"><a href="${SETUP_URL}" style="display:block;padding:14px 24px;text-decoration:none">${text(`<span style="font:700 16px/1.2 ${FONT};color:${C.accentInk}">Open the setup page</span>`)}</a></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:4px"><tr><td ${fill(C.card)};border:1.5px solid ${C.accent};border-radius:12px"><a href="${SETUP_URL}" style="display:block;padding:13px 22px;text-decoration:none">${text(`<span style="font:700 16px/1.2 ${FONT};color:${C.accent}">Open the setup page →</span>`)}</a></td></tr></table>
 </td></tr>
 <tr><td style="padding:18px 8px 0;text-align:center">${text(`<p style="margin:0;font:12px/1.5 ${FONT};color:${C.muted}">You got this because you asked for it on <a href="https://getamicooked.com" style="color:${C.muted}">getamicooked.com</a>. Nothing else will be sent unless you signed up for updates.</p>`)}</td></tr>
 </table>
