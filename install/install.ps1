@@ -1,5 +1,5 @@
 # Am I Cooked installer for Windows.
-#   irm https://amicooked-mcp.vercel.app/install.ps1 | iex
+#   irm https://getamicooked.com/install.ps1 | iex
 # Set $env:AMICOOKED_NO_SETUP=1 to skip `amicooked setup`,
 # AMICOOKED_CLIENTS and AMICOOKED_SCHOOL can preselect the apps and school.
 # Set $env:AMICOOKED_NO_PATH=1 to leave PATH unchanged (portable/testing installs).

@@ -82,7 +82,7 @@ describe("native setup-link sharing", () => {
     const f = fixture({ share: vi.fn().mockRejectedValue({ name: "NotAllowedError" }) });
     await f.click();
     vi.advanceTimersByTime(30000);
-    expect(f.status.textContent).toBe("Couldn’t share the link. Try Copy setup link instead.");
+    expect(f.status.textContent).toBe("Couldn’t share the link. Try Copy link instead.");
     expect(f.button.disabled).toBe(false);
   });
 });

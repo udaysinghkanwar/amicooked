@@ -17,13 +17,13 @@ https://github.com/user-attachments/assets/0ca1e493-fabb-40b9-be00-d10ff7ac5c89
 macOS / Linux:
 
 ```sh
-curl -fsSL https://amicooked-mcp.vercel.app/install.sh | sh
+curl -fsSL https://getamicooked.com/install.sh | sh
 ```
 
 Windows (PowerShell):
 
 ```powershell
-irm https://amicooked-mcp.vercel.app/install.ps1 | iex
+irm https://getamicooked.com/install.ps1 | iex
 ```
 
 ### npx (Node.js 22+)
@@ -40,7 +40,7 @@ Paste this into a local coding agent such as Codex or Claude Code.
 
 ```text
 Help me install Am I Cooked on my computer using this setup guide:
-https://amicooked-mcp.vercel.app/references/setup.md
+https://getamicooked.com/references/setup.md
 Run the installer for my OS if you have access to my computer.
 Otherwise, show me the command to run. Guide me through signing in on
 my school's website and checking that my connected AI app can see my courses.

@@ -20,15 +20,15 @@ function fakes({ resendOk = true } = {}) {
     return Response.json(commands.map(([cmd, key, field, by]) => {
       if (cmd === "INCR") { counters.set(key, (counters.get(key) ?? 0) + 1); return { result: counters.get(key) }; }
       if (cmd === "EXPIRE") return { result: 1 };
-      if (cmd === "HINCRBY") { days.set(field, (days.get(field) ?? 0) + Number(by)); return { result: days.get(field) }; }
+      if (cmd === "HINCRBY") { const k = `${key}/${field}`; days.set(k, (days.get(k) ?? 0) + Number(by)); return { result: days.get(k) }; }
       return { error: "unknown" };
     }));
   });
   return { fetchImpl: fetchImpl as unknown as typeof fetch, emails, days, redisCommands };
 }
 
-const post = (body: unknown, ip = "1.2.3.4") =>
-  new Request("https://x/api/send-link", { method: "POST", headers: { "x-forwarded-for": ip }, body: typeof body === "string" ? body : JSON.stringify(body) });
+const post = (body: unknown, ip = "1.2.3.4", origin: string | null = "https://getamicooked.com") =>
+  new Request("https://x/api/send-link", { method: "POST", headers: { "x-forwarded-for": ip, ...(origin && { origin }) }, body: typeof body === "string" ? body : JSON.stringify(body) });
 const now = new Date("2026-12-12T12:00:00Z");
 
 describe("site/api/send-link.js", () => {
@@ -42,7 +42,8 @@ describe("site/api/send-link.js", () => {
     expect(f.emails[0].html).toContain(SETUP_URL);
     for (const command of [MAC_COMMAND, WINDOWS_COMMAND]) { expect(f.emails[0].text).toContain(command); expect(String(f.emails[0].html).replace(/<[^>]+>/g, "")).toContain(command); }
     expect(JSON.stringify(f.redisCommands)).not.toContain("school.ca");
-    expect(f.days.get("2026-12-12")).toBe(1);
+    expect(f.days.get("sendlink:days/2026-12-12")).toBe(1);
+    expect(f.days.get("sendlink:sent/2026-12-12")).toBe(1);
   });
 
   it.each([
@@ -85,7 +86,7 @@ describe("site/api/send-link.js", () => {
 
   it("stops at the daily total so the free plan's cap is never hit", async () => {
     const f = fakes();
-    f.days.set("2026-12-12", MAX_PER_DAY);
+    f.days.set("sendlink:days/2026-12-12", MAX_PER_DAY);
     expect((await handle(post({ email: "a@b.ca" }), env, f.fetchImpl, now)).status).toBe(429);
     expect(f.emails).toHaveLength(0);
   });
@@ -93,5 +94,29 @@ describe("site/api/send-link.js", () => {
   it("reports a failed delivery", async () => {
     const f = fakes({ resendOk: false });
     expect((await handle(post({ email: "a@b.ca" }), env, f.fetchImpl, now)).status).toBe(502);
+    // The failed send gives back its place under the daily total and isn't counted as sent
+    expect(f.days.get("sendlink:days/2026-12-12")).toBe(0);
+    expect(f.days.get("sendlink:sent/2026-12-12")).toBeUndefined();
   });
+
+  it("doesn't count requests turned away by the daily total", async () => {
+    const f = fakes();
+    f.days.set("sendlink:days/2026-12-12", MAX_PER_DAY);
+    await handle(post({ email: "a@b.ca" }), env, f.fetchImpl, now);
+    expect(f.days.get("sendlink:days/2026-12-12")).toBe(MAX_PER_DAY);
+  });
+
+  it.each([
+    ["no origin", null], ["another site", "https://evil.example"], ["a lookalike", "https://getamicooked.com.evil.example"],
+  ])("refuses requests from %s", async (_name, origin) => {
+    const f = fakes();
+    expect((await handle(post({ email: "a@b.ca" }, "1.2.3.4", origin), env, f.fetchImpl, now)).status).toBe(403);
+    expect(f.fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it.each(["https://amicooked-mcp.vercel.app", "https://www.getamicooked.com", "https://amicooked-6725txwwk-udaysinghkanwars-projects.vercel.app"])(
+    "accepts the site's own origin %s", async (origin) => {
+      const f = fakes();
+      expect((await handle(post({ email: "a@b.ca" }, "1.2.3.4", origin), env, f.fetchImpl, now)).status).toBe(204);
+    });
 });
