@@ -40,7 +40,7 @@ describe("site/api/send-link.js", () => {
     expect(f.emails[0]).toMatchObject({ from: FROM, to: ["student@school.ca"], reply_to: REPLY_TO, subject: "Your Am I Cooked setup link" });
     expect(f.emails[0].text).toContain(SETUP_URL);
     expect(f.emails[0].html).toContain(SETUP_URL);
-    for (const command of [MAC_COMMAND, WINDOWS_COMMAND]) { expect(f.emails[0].text).toContain(command); expect(f.emails[0].html).toContain(command); }
+    for (const command of [MAC_COMMAND, WINDOWS_COMMAND]) { expect(f.emails[0].text).toContain(command); expect(String(f.emails[0].html).replace(/<[^>]+>/g, "")).toContain(command); }
     expect(JSON.stringify(f.redisCommands)).not.toContain("school.ca");
     expect(f.days.get("2026-12-12")).toBe(1);
   });

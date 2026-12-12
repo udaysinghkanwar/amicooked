@@ -28,22 +28,33 @@ Setup page: ${SETUP_URL}
 
 You got this because you asked for it on getamicooked.com. Nothing else will be sent unless you signed up for updates.`;
 
-const step = (n, title, body) => `<tr><td style="width:28px;vertical-align:top;padding:0 0 20px"><div style="width:22px;height:22px;border:1px solid #d6cfc8;border-radius:11px;text-align:center;font-size:12px;line-height:22px;color:#5c5550">${n}</div></td><td style="vertical-align:top;padding:0 0 20px 8px"><p style="margin:1px 0 4px;font-size:16px;font-weight:700">${title}</p>${body}</td></tr>`;
-const code = (label, command) => `<p style="margin:10px 0 4px;font-size:13px;color:#5c5550">${label}</p><p style="margin:0;padding:12px 14px;border-radius:8px;background:#1a1614;color:#f4efe9;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-all">${command}</p>`;
-const muted = (text) => `<p style="margin:0;font-size:14px;line-height:1.5;color:#5c5550">${text}</p>`;
+// Site colours. Tables with bgcolor keep the dark background in Gmail and Outlook, which drop <body> styles.
+const C = { bg: "#0E0C0B", card: "#171412", rule: "#3A332F", ink: "#F4F1EC", soft: "#D9D4CC", muted: "#A39E97", accent: "#F3A36A", accentInk: "#21130B" };
+const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif";
+const step = (n, title, body) => `<tr><td width="34" style="vertical-align:top;padding:0 0 22px"><div style="width:26px;height:26px;border-radius:13px;background:${C.accent};color:${C.accentInk};text-align:center;font:700 13px/26px ${FONT}">${n}</div></td><td style="vertical-align:top;padding:2px 0 22px 10px"><p style="margin:0 0 6px;font:700 16px/1.3 ${FONT};color:${C.ink}">${title}</p>${body}</td></tr>`;
+// The URL inside a command is our own quiet link, so mail apps don't restyle it as a blue autolink. Copying still gives the plain command.
+const code = (label, command) => {
+  const [before, url, after] = command.split(/(https:\/\/\S+)/);
+  return `<p style="margin:10px 0 6px;font:600 12px/1.3 ${FONT};color:${C.muted};text-transform:uppercase;letter-spacing:0.04em">${label}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr><td bgcolor="${C.bg}" style="background:${C.bg};border:1px solid ${C.rule};border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:${C.ink};word-break:break-all">${before}<a href="${SETUP_URL}" style="color:${C.ink};text-decoration:none">${url}</a>${after}</td></tr></table>`;
+};
+const muted = (text) => `<p style="margin:0;font:15px/1.55 ${FONT};color:${C.muted}">${text}</p>`;
 
-export const HTML = `<!doctype html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:24px;background:#ffffff;font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#1a1614">
-<div style="max-width:520px;margin:0 auto">
-<p style="font-size:20px;font-weight:700;margin:0 0 6px">Set up Am I Cooked</p>
-<p style="font-size:15px;line-height:1.5;margin:0 0 22px;color:#5c5550">On your laptop. It takes about 2 minutes.</p>
-<table role="presentation" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%">
+export const HTML = `<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head><body style="margin:0;padding:0;background:${C.bg}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.bg}" style="background:${C.bg}"><tr><td align="center" style="padding:32px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px"><tr><td bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.rule};border-radius:20px;padding:30px 26px">
+<p style="margin:0 0 4px;font:800 26px/1.2 ${FONT};color:${C.ink}">Am I <span style="color:${C.accent}">cooked?</span></p>
+<p style="margin:0 0 26px;font:16px/1.5 ${FONT};color:${C.muted}">Set it up on your laptop. It takes about 2 minutes.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
 ${step(1, "Open Terminal", muted("Mac: press ⌘ + Space, type Terminal, press Return.<br>Windows: press the Windows key, type PowerShell, press Enter."))}
 ${step(2, "Paste this and press Return", code("Mac or Linux", MAC_COMMAND) + code("Windows", WINDOWS_COMMAND))}
-${step(3, "Choose your school and AI app", muted("Sign in on your school’s page. Then ask your AI’s desktop app: “am I cooked?”"))}
+${step(3, "Choose your school and AI app", muted("Sign in on your school’s page. Then ask your AI’s desktop app: <span style=\"color:${C.soft}\">“am I cooked?”</span>"))}
 </table>
-<p style="font-size:14px;line-height:1.5;color:#5c5550;margin:4px 0 0">Or open the <a href="${SETUP_URL}" style="color:#b8642a">setup page</a>.</p>
-<p style="font-size:12px;line-height:1.5;color:#8a837d;margin:24px 0 0">You got this because you asked for it on getamicooked.com. Nothing else will be sent unless you signed up for updates.</p>
-</div></body></html>`;
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:4px"><tr><td bgcolor="${C.accent}" style="background:${C.accent};border-radius:12px"><a href="${SETUP_URL}" style="display:inline-block;padding:14px 24px;font:700 16px/1.2 ${FONT};color:${C.accentInk};text-decoration:none">Open the setup page</a></td></tr></table>
+</td></tr>
+<tr><td style="padding:18px 8px 0;font:12px/1.5 ${FONT};color:${C.muted};text-align:center">You got this because you asked for it on <a href="https://getamicooked.com" style="color:${C.muted}">getamicooked.com</a>. Nothing else will be sent unless you signed up for updates.</td></tr>
+</table>
+</td></tr></table>
+</body></html>`;
 
 async function sha256Hex(text) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
