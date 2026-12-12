@@ -171,7 +171,7 @@ shareSetup.addEventListener('click', async () => {
     await navigator.share(setupShareData);
     showHandoffStatus(action, 'Setup link shared. Open it on your computer to get started.', true);
   } catch (error) {
-    if (error?.name !== 'AbortError') showHandoffStatus(action, 'Couldn’t share the link. Try Copy setup link instead.');
+    if (error?.name !== 'AbortError') showHandoffStatus(action, 'Couldn’t share the link. Try Copy link instead.');
   } finally {
     sharePending = false;
     shareSetup.disabled = false;

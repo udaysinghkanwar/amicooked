@@ -10,6 +10,8 @@ export const MAX_PER_DAY = 90;
 export const FROM = "Am I Cooked <hi@mail.getamicooked.com>";
 export const REPLY_TO = "amicooked.mcp@gmail.com";
 export const SETUP_URL = "https://getamicooked.com/#install";
+// Only the site's own pages may ask for a send: the live domains and this project's preview deployments.
+const ALLOWED_ORIGIN = /^https:\/\/((www\.)?getamicooked\.com|amicooked-mcp\.vercel\.app|amicooked-[a-z0-9]+-udaysinghkanwars-projects\.vercel\.app)$/;
 
 export const MAC_COMMAND = "curl -fsSL https://getamicooked.com/install.sh | sh";
 export const WINDOWS_COMMAND = "irm https://getamicooked.com/install.ps1 | iex";
@@ -18,7 +20,7 @@ export const TEXT = `Set up Am I Cooked on your laptop. It takes about 2 minutes
 
 1. Open Terminal (Mac: press Cmd + Space, type Terminal, press Return) or PowerShell (Windows: press the Windows key, type PowerShell, press Enter).
 
-2. Paste this and press Return:
+2. Paste this and press Return (Mac) or Enter (Windows):
    Mac or Linux:  ${MAC_COMMAND}
    Windows:       ${WINDOWS_COMMAND}
 
@@ -53,7 +55,7 @@ ${text(`<p style="margin:0 0 4px;font:800 26px/1.2 ${FONT};color:${C.ink}">Am I 
 ${text(`<p style="margin:0 0 26px;font:16px/1.5 ${FONT};color:${C.muted}">Set it up on your laptop. It takes about 2 minutes.</p>`)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
 ${step(1, "Open Terminal", muted("Mac: press ⌘ + Space, type Terminal, press Return.<br>Windows: press the Windows key, type PowerShell, press Enter."))}
-${step(2, "Paste this and press Return", code("Mac or Linux", MAC_COMMAND) + code("Windows", WINDOWS_COMMAND))}
+${step(2, "Paste this and press Return (Mac) or Enter (Windows)", code("Mac or Linux", MAC_COMMAND) + code("Windows", WINDOWS_COMMAND))}
 ${step(3, "Choose your school and AI app", muted(`Sign in on your school’s page. Then ask your AI’s desktop app: <span style="color:${C.soft}">“am I cooked?”</span>`))}
 </table>
 <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:4px"><tr><td ${fill(C.card)};border:1.5px solid ${C.accent};border-radius:12px"><a href="${SETUP_URL}" style="display:block;padding:13px 22px;text-decoration:none">${text(`<span style="font:700 16px/1.2 ${FONT};color:${C.accent}">Open the setup page →</span>`)}</a></td></tr></table>
@@ -74,6 +76,7 @@ export function POST(request) {
 }
 
 export async function handle(request, env, fetchImpl, now = new Date()) {
+  if (!ALLOWED_ORIGIN.test(request.headers.get("origin") ?? "")) return new Response(null, { status: 403 });
   const text = await request.text();
   if (text.length > 512) return new Response(null, { status: 413 });
   let body;
@@ -113,9 +116,12 @@ export async function handle(request, env, fetchImpl, now = new Date()) {
       ["INCR", ipKey], ["EXPIRE", ipKey, "86400"], ["INCR", toKey], ["EXPIRE", toKey, "86400"],
     ]);
     if (perIp > MAX_PER_IP_PER_DAY || perAddress > MAX_PER_ADDRESS_PER_DAY) return new Response(null, { status: 429 });
-    // Daily total, also the "links emailed" stat. Counted before sending so a burst can't pass the cap.
+    // Reserve a place under the daily total before sending, so a burst can't pass the cap. Failed sends give it back.
     const [today] = await redis([["HINCRBY", "sendlink:days", day, "1"]]);
-    if (today > MAX_PER_DAY) return new Response(null, { status: 429 });
+    if (today > MAX_PER_DAY) {
+      await redis([["HINCRBY", "sendlink:days", day, "-1"]]);
+      return new Response(null, { status: 429 });
+    }
 
     const res = await fetchImpl("https://api.resend.com/emails", {
       method: "POST",
@@ -127,6 +133,8 @@ export async function handle(request, env, fetchImpl, now = new Date()) {
       signal: AbortSignal.timeout(8000),
     });
     sent = res.ok;
+    // `sendlink:sent` counts only emails Resend accepted; it is the "links emailed" stat.
+    await redis([sent ? ["HINCRBY", "sendlink:sent", day, "1"] : ["HINCRBY", "sendlink:days", day, "-1"]]).catch(() => {});
   } catch {
     sent = false;
   }

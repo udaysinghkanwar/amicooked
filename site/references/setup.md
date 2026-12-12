@@ -12,8 +12,8 @@ Do not stop at explaining that local access is unavailable. A coding AI with loc
 
 | Platform | Installer |
 |---|---|
-| macOS or Linux | `curl -fsSL https://amicooked-mcp.vercel.app/install.sh \| sh` |
-| Windows (PowerShell) | `irm https://amicooked-mcp.vercel.app/install.ps1 \| iex` |
+| macOS or Linux | `curl -fsSL https://getamicooked.com/install.sh \| sh` |
+| Windows (PowerShell) | `irm https://getamicooked.com/install.ps1 \| iex` |
 | Node.js 22+ | `npx -y amicooked@0 setup` |
 
 If you can run commands on the student’s computer, run the normal installer and guide them through its school/app prompts and browser sign-in. Use the advanced flow below only when the student explicitly requests unattended configuration and execution is on their own computer. An unavailable interactive picker in a hosted chat is a reason to give the manual instructions above, not to use this advanced flow.

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Am I Cooked installer for macOS and Linux.
-#   curl -fsSL https://amicooked-mcp.vercel.app/install.sh | sh
+#   curl -fsSL https://getamicooked.com/install.sh | sh
 # Options: --no-setup (or AMICOOKED_NO_SETUP=1) to skip `amicooked setup`;
 #          --school <id|url>, --clients <list>, --yes forwarded to setup.
 #          AMICOOKED_CLIENTS selects apps for both installers.
@@ -35,7 +35,7 @@ fail() { say "Am I Cooked: $*"; exit 1; }
 case "$(uname -s)" in
   Darwin) os=darwin ;;
   Linux) os=linux ;;
-  *) fail "this installer is for macOS and Linux. On Windows run: irm https://amicooked-mcp.vercel.app/install.ps1 | iex" ;;
+  *) fail "this installer is for macOS and Linux. On Windows run: irm https://getamicooked.com/install.ps1 | iex" ;;
 esac
 case "$(uname -m)" in
   arm64 | aarch64) arch=arm64 ;;

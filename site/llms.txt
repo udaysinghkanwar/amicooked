@@ -6,10 +6,10 @@ The student signs in on their school's own login page in a real browser window. 
 
 ## Setting it up
 
-- [SKILL.md](https://amicooked-mcp.vercel.app/SKILL.md): setup instructions written for AI agents. Start here if a user asks you to set up Am I Cooked. Ask which school they go to; never ask for their password.
+- [SKILL.md](https://getamicooked.com/SKILL.md): setup instructions written for AI agents. Start here if a user asks you to set up Am I Cooked. Ask which school they go to; never ask for their password.
 - Setup runs on the student's computer. If your chat has no local command access, give them the installer below to paste into Terminal or PowerShell.
-- macOS and Linux: `curl -fsSL https://amicooked-mcp.vercel.app/install.sh | sh`
-- Windows (PowerShell): `irm https://amicooked-mcp.vercel.app/install.ps1 | iex`
+- macOS and Linux: `curl -fsSL https://getamicooked.com/install.sh | sh`
+- Windows (PowerShell): `irm https://getamicooked.com/install.ps1 | iex`
 - With Node.js 22 or newer: `npx -y amicooked@0 setup`
 - Pick your AI app during setup, then follow the printed next steps. For ChatGPT desktop, use Codex on This computer. ChatGPT Work is configured separately. Gemini works on Mac and with Antigravity CLI on Windows.
 - Updates: `amicooked update --check` checks availability and `amicooked update` installs the latest stable release. Installed copies check automatically for patches after setup. Use `amicooked auto-update status` or `amicooked auto-update disable` to manage them.
@@ -31,4 +31,4 @@ The student signs in on their school's own login page in a real browser window. 
 ## Links
 
 - [Source code](https://github.com/udaysinghkanwar/amicooked)
-- [Website](https://amicooked-mcp.vercel.app/)
+- [Website](https://getamicooked.com/)

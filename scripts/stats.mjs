@@ -83,7 +83,7 @@ async function setups() {
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify([
         ["GET", "setup:total"], ["HGETALL", "setup:schools"], ["HGETALL", "setup:platforms"],
-        ["HGETALL", "copy:tabs"], ["GET", "prompt:opens"], ["HGETALL", "sendlink:days"],
+        ["HGETALL", "copy:tabs"], ["GET", "prompt:opens"], ["HGETALL", "sendlink:sent"],
         ["GET", "upgrade:total"], ["HGETALL", "upgrade:modes"], ["HGETALL", "upgrade:channels"],
         ["HGETALL", "upgrade:platforms"], ["HGETALL", "upgrade:versions"],
         ...HOURLY.map((e) => ["HGETALL", `${e}:hours`]),
@@ -132,7 +132,7 @@ row("npm downloads", npm, "since first publish");
 console.log("\nSite");
 row("Install copies", setup?.copyTotal, setup && setup.copyTotal ? top(setup.copies) : "");
 row("Full prompt opened", setup?.promptOpens);
-row("Setup links emailed", setup?.linksEmailed, "send attempts from phones, recorded from 2026-12-12");
+row("Setup links emailed", setup?.linksEmailed, "accepted by Resend, recorded from 2026-12-12");
 console.log("\nSetups");
 row("Finished setups", setup?.total, "first setup per computer");
 row("Schools", namedSchools, setup && Object.keys(setup.schools).length ? top(setup.schools) : "");
