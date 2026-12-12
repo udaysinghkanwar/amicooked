@@ -83,7 +83,7 @@ async function setups() {
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify([
         ["GET", "setup:total"], ["HGETALL", "setup:schools"], ["HGETALL", "setup:platforms"],
-        ["HGETALL", "copy:tabs"], ["GET", "prompt:opens"],
+        ["HGETALL", "copy:tabs"], ["GET", "prompt:opens"], ["HGETALL", "sendlink:days"],
         ["GET", "upgrade:total"], ["HGETALL", "upgrade:modes"], ["HGETALL", "upgrade:channels"],
         ["HGETALL", "upgrade:platforms"], ["HGETALL", "upgrade:versions"],
         ...HOURLY.map((e) => ["HGETALL", `${e}:hours`]),
@@ -91,7 +91,7 @@ async function setups() {
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) return null;
-    const [total, schools, platforms, tabs, prompt, upgrades, modes, channels, upgradePlatforms, versions, ...hourly] = (await res.json()).map((r) => r.result);
+    const [total, schools, platforms, tabs, prompt, linkDays, upgrades, modes, channels, upgradePlatforms, versions, ...hourly] = (await res.json()).map((r) => r.result);
     const pairs = (flat) =>
       Object.fromEntries((flat ?? []).flatMap((v, i, a) => (i % 2 ? [] : [[v, Number(a[i + 1])]])));
     const copies = pairs(tabs);
@@ -100,6 +100,7 @@ async function setups() {
       upgradePlatforms: pairs(upgradePlatforms), upgradeVersions: pairs(versions),
       total: Number(total ?? 0), schools: pairs(schools), platforms: pairs(platforms),
       copies, copyTotal: Object.values(copies).reduce((a, b) => a + b, 0), promptOpens: Number(prompt ?? 0),
+      linksEmailed: Object.values(pairs(linkDays)).reduce((a, b) => a + b, 0),
       hours: Object.fromEntries(HOURLY.map((e, i) => [e, pairs(hourly[i])])),
     };
   } catch {
@@ -131,6 +132,7 @@ row("npm downloads", npm, "since first publish");
 console.log("\nSite");
 row("Install copies", setup?.copyTotal, setup && setup.copyTotal ? top(setup.copies) : "");
 row("Full prompt opened", setup?.promptOpens);
+row("Setup links emailed", setup?.linksEmailed, "send attempts from phones, recorded from 2026-12-12");
 console.log("\nSetups");
 row("Finished setups", setup?.total, "first setup per computer");
 row("Schools", namedSchools, setup && Object.keys(setup.schools).length ? top(setup.schools) : "");

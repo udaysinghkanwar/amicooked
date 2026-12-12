@@ -1,5 +1,5 @@
 // Domain lives on <html data-site-domain>; change it there to repoint the page.
-const DOMAIN = document.documentElement.dataset.siteDomain || "amicooked-mcp.vercel.app";
+const DOMAIN = document.documentElement.dataset.siteDomain || "getamicooked.com";
 document.querySelectorAll("[data-domain]").forEach((el) => { el.textContent = DOMAIN; });
 
 const compactScreen = matchMedia("(max-width: 600px)");
@@ -631,4 +631,79 @@ let resizeTimer;
 addEventListener("resize", () => {
   clearTimeout(resizeTimer);
   resizeTimer = setTimeout(() => { reserveHeight(); placePill(); }, 150);
+});
+
+// ---- Phones: email yourself the setup link ----
+// The address goes only to /api/send-link, which doesn't store it. "Also get occasional updates" is a separate opt-in.
+const SITE_LINK_CONSENT = '2026-12-12-site-link';
+const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
+const emailLink = document.getElementById('email-link');
+const emailInput = document.getElementById('email-link-input');
+const emailError = document.getElementById('email-link-error');
+const emailSend = document.getElementById('email-link-send');
+const emailSent = document.getElementById('email-link-sent');
+const emailUpdates = document.getElementById('email-link-updates');
+let sentTo = '';
+function showEmailError(message) {
+  emailError.textContent = message;
+  if (message) emailInput.setAttribute('aria-invalid', 'true');
+  else emailInput.removeAttribute('aria-invalid');
+}
+async function postJson(path, body) {
+  try {
+    const res = await fetch(path, {
+      method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body),
+      signal: AbortSignal.timeout(15000),
+    });
+    return res.status;
+  } catch {
+    return 0;
+  }
+}
+emailInput.addEventListener('input', () => { if (emailError.textContent) showEmailError(''); });
+emailLink.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (emailSend.disabled) return;
+  const email = emailInput.value.trim();
+  if (!EMAIL_PATTERN.test(email)) {
+    showEmailError('Enter your full email, like you@school.ca');
+    emailInput.focus();
+    return;
+  }
+  showEmailError('');
+  emailSend.disabled = true;
+  emailSend.textContent = 'Sending…';
+  const status = await postJson('/api/send-link', {email});
+  emailSend.disabled = false;
+  emailSend.textContent = 'Email me the setup link';
+  if (status === 204) {
+    sentTo = email;
+    emailLink.hidden = true;
+    emailSent.hidden = false;
+    return;
+  }
+  showEmailError(status === 400 ? 'That email doesn’t look right.'
+    : status === 429 ? 'That’s the limit for today. Tap Copy link below instead.'
+    : 'Couldn’t send it right now. Tap Copy link below instead.');
+});
+emailUpdates.addEventListener('click', async () => {
+  if (emailUpdates.disabled) return;
+  emailUpdates.disabled = true;
+  const status = await postJson('/api/signup', {email: sentTo, consent: SITE_LINK_CONSENT});
+  if (status === 204) {
+    const done = document.createElement('p');
+    done.className = 'email-link-sent-note';
+    done.textContent = 'You’re on the list.';
+    emailUpdates.replaceWith(done);
+  } else {
+    emailUpdates.disabled = false;
+    emailUpdates.textContent = 'Couldn’t sign you up. Try again';
+  }
+});
+const showCommand = document.getElementById('show-command');
+showCommand.addEventListener('click', () => {
+  const on = document.body.classList.toggle('show-command');
+  showCommand.setAttribute('aria-expanded', String(on));
+  showCommand.textContent = on ? 'Hide the command' : 'On your laptop? Show the command';
+  if (on) installDetails.scrollIntoView({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
 });

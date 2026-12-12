@@ -590,3 +590,31 @@ h1 { background: linear-gradient(110deg, var(--ink) 20%, #F5C39A 65%, var(--acce
   .js .install-details:not(.show-all-steps) .step-title { font-weight: 500; color: var(--muted); font-size: 0.8125rem; }
   .js .install-details.show-all-steps .install-steps { border: 1px solid var(--rule); background: var(--raised); padding: 14px 12px; }
 }
+
+/* Phones: one main action, emailing the setup link to yourself. The command and other links stay one tap away. */
+.email-link, .email-link-sent { display: none; }
+@media (max-width: 600px) {
+  .js .email-link { display: flex; flex-direction: column; gap: 8px; width: 100%; margin-top: 4px; }
+  .email-link input { width: 100%; min-height: 54px; padding: 0 16px; border: 1px solid var(--rule-strong); border-radius: 12px; background: var(--raised); color: var(--ink); font: 500 1rem/1.3 var(--sans); }
+  .email-link input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  .email-link input[aria-invalid="true"] { border-color: var(--cooked); }
+  .email-link-send { width: 100%; min-height: 54px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: 700 1rem/1.3 var(--sans); cursor: pointer; }
+  .email-link-send:disabled { opacity: 0.7; cursor: wait; }
+  .email-link-error { margin: 0; font-size: 0.8125rem; color: var(--cooked); text-align: left; }
+  .email-link-error:empty { display: none; }
+  .email-link-note { margin: 2px 0 0; font-size: 0.8125rem; color: var(--muted); text-align: center; }
+  .email-link-sent { flex-direction: column; align-items: center; gap: 6px; padding: 18px 14px; border: 1px solid rgba(243,163,106,0.22); border-radius: 14px; background: var(--raised); text-align: center; }
+  .js .email-link-sent:not([hidden]) { display: flex; }
+  .email-link-sent-title { margin: 0; font: 700 1.0625rem/1.3 var(--sans); color: var(--ink); }
+  .email-link-sent .text-button { min-height: 40px; font-size: 0.875rem; }
+  .email-link-sent-note { margin: 0; padding: 10px 0; font-size: 0.875rem; color: var(--raw); }
+  .email-link[hidden], .email-link-sent[hidden] { display: none !important; }
+  /* The command shows below the email form only when asked for, outlined like the demo window. */
+  .hero .get { display: flex; flex-direction: column; }
+  .hero .mobile-cta { order: 1; }
+  .hero .install-details { order: 2; }
+  .js .hero .install-details { display: none; }
+  .js body.show-command .hero .install-details { display: block; margin-top: 16px; padding: 16px 14px 14px; border: 1px solid rgba(243,163,106,0.22); border-radius: 20px; background: var(--window); box-shadow: 0 1px 0 rgba(255,255,255,0.03) inset, 0 12px 32px -16px rgba(0,0,0,0.6); }
+  /* Native share stays available in code but the row keeps to two links. */
+  .mobile-utilities #share-setup, .mobile-utilities #mobile-install-toggle { display: none; }
+}

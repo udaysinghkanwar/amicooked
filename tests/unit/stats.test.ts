@@ -12,7 +12,7 @@ it("reports existing install/setup counters and upgrades, appending CSV fields w
     fs.writeFileSync(preload, `globalThis.fetch = async (url, init) => {
       url = String(url);
       if (url.endsWith('/pipeline')) return Response.json([
-        12, ['mcmaster', '12'], ['darwin-arm64', '12'], ['mac', '6'], 4,
+        12, ['mcmaster', '12'], ['darwin-arm64', '12'], ['mac', '6'], 4, ['2026-12-12', '3'],
         5, ['manual', '3', 'automatic', '2'], ['native', '5'], ['darwin-arm64', '5'], ['0.1.7->0.1.8', '5']
       ].map(result => ({ result })));
       if (url.includes('/releases?')) return Response.json([{ assets: [{ name:'SHA256SUMS', download_count:20 }, { name:'amicooked-darwin-arm64', download_count:25 }] }]);
@@ -29,6 +29,7 @@ it("reports existing install/setup counters and upgrades, appending CSV fields w
       env: { ...process.env, GITHUB_TOKEN: "fixture", KV_REST_API_URL: "https://redis.test", KV_REST_API_READ_ONLY_TOKEN: "fixture" },
     });
     expect(output).toMatch(/Finished setups\s+12/);
+    expect(output).toMatch(/Setup links emailed\s+3/);
     expect(output).toMatch(/Installer\/update runs\s+20/);
     expect(output).toMatch(/Finished upgrades\s+5/);
     expect(output).toMatch(/Manual \/ automatic\s+3 \/ 2/);

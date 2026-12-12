@@ -1,10 +1,12 @@
-// Optional update-email signups from `amicooked setup`. Kept apart from e.js, whose counters hold no personal data.
+// Optional update-email signups from `amicooked setup` and from the website after emailing the setup link. Kept apart from e.js, whose counters hold no personal data.
 // `signup:emails`: email -> { at, src, consent, v }.
 // `signup:anonymous`: random submission UUID -> { at, src, v }. No email, consent claim or installation ID.
 // Rate limit keys are a salted SHA-256 of day + IP and expire after a day. Needs SIGNUP_SALT plus the Upstash env vars.
 
 // Prompt wordings the CLI may send. Add a new id whenever the prompt text changes, so each record proves what was shown.
-export const CONSENT_VERSIONS = ["2026-11-26", "2026-11-26-prompt", "2026-11-26-anonymous"];
+export const CONSENT_VERSIONS = ["2026-11-26", "2026-11-26-prompt", "2026-11-26-anonymous", "2026-12-12-site-link"];
+// Consent ids shown on the website, after emailing yourself the setup link. Recorded with src "site-link".
+export const SITE_CONSENT_VERSIONS = ["2026-12-12-site-link"];
 export const ANONYMOUS_PROMPT_VERSIONS = ["2026-11-26-anonymous"];
 export const MAX_PER_IP_PER_DAY = 5;
 const EMAIL = /^[^\s@]{1,64}@[^\s@.]+(\.[^\s@.]+)+$/;
@@ -74,7 +76,8 @@ export async function handle(request, env, fetchImpl, now = new Date()) {
     const [count] = await redis([["INCR", limitKey], ["EXPIRE", limitKey, "86400"]]);
     if (count > MAX_PER_IP_PER_DAY) return new Response(null, { status: 429 });
 
-    const record = { at: now.toISOString(), src: "cli-setup", ...(!anonymous && { consent: body.consent }), v: VERSION.test(body.version) ? body.version : null };
+    const src = SITE_CONSENT_VERSIONS.includes(body.consent) ? "site-link" : "cli-setup";
+    const record = { at: now.toISOString(), src, ...(!anonymous && { consent: body.consent }), v: VERSION.test(body.version) ? body.version : null };
     // A single atomic HSETNX is both the event write and deduplication. No separate marker/write race.
     // Keep the original timestamp even if the first HTTP response was lost and a later request retries.
     await redis([["HSETNX", anonymous ? "signup:anonymous" : "signup:emails",
