@@ -28,30 +28,36 @@ Setup page: ${SETUP_URL}
 
 You got this because you asked for it on getamicooked.com. Nothing else will be sent unless you signed up for updates.`;
 
-// Site colours. Tables with bgcolor keep the dark background in Gmail and Outlook, which drop <body> styles.
-const C = { bg: "#0E0C0B", card: "#171412", rule: "#3A332F", ink: "#F4F1EC", soft: "#D9D4CC", muted: "#A39E97", accent: "#F3A36A", accentInk: "#21130B" };
+// Site colours. Every background is also a background-image: the Gmail app inverts dark emails in dark mode
+// but leaves background images alone. Text sits in the two blend layers below, which undo that inversion in Gmail
+// and change nothing anywhere else (screen and difference with black are both no-ops).
+const C = { bg: "#0E0C0B", glow: "#3B2213", card: "#171412", rule: "#3A332F", ink: "#F4F1EC", soft: "#D9D4CC", muted: "#A39E97", accent: "#F3A36A", accentInk: "#21130B" };
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif";
-const step = (n, title, body) => `<tr><td width="34" style="vertical-align:top;padding:0 0 22px"><div style="width:26px;height:26px;border-radius:13px;background:${C.accent};color:${C.accentInk};text-align:center;font:700 13px/26px ${FONT}">${n}</div></td><td style="vertical-align:top;padding:2px 0 22px 10px"><p style="margin:0 0 6px;font:700 16px/1.3 ${FONT};color:${C.ink}">${title}</p>${body}</td></tr>`;
+const fill = (color) => `bgcolor="${color}" style="background-color:${color};background-image:linear-gradient(${color},${color})`;
+const text = (html) => `<div class="gb-s"><div class="gb-d">${html}</div></div>`;
+const step = (n, title, body) => `<tr><td width="34" style="vertical-align:top;padding:0 0 22px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="26" height="26" align="center" ${fill(C.accent)};border-radius:13px">${text(`<span style="font:700 13px/26px ${FONT};color:${C.accentInk}">${n}</span>`)}</td></tr></table></td><td style="vertical-align:top;padding:2px 0 22px 10px">${text(`<p style="margin:0 0 6px;font:700 16px/1.3 ${FONT};color:${C.ink}">${title}</p>`)}${body}</td></tr>`;
 // The URL inside a command is our own quiet link, so mail apps don't restyle it as a blue autolink. Copying still gives the plain command.
 const code = (label, command) => {
   const [before, url, after] = command.split(/(https:\/\/\S+)/);
-  return `<p style="margin:10px 0 6px;font:600 12px/1.3 ${FONT};color:${C.muted};text-transform:uppercase;letter-spacing:0.04em">${label}</p><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr><td bgcolor="${C.bg}" style="background:${C.bg};border:1px solid ${C.rule};border-radius:10px;padding:12px 14px;font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:${C.ink};word-break:break-all">${before}<a href="${SETUP_URL}" style="color:${C.ink};text-decoration:none">${url}</a>${after}</td></tr></table>`;
+  return `${text(`<p style="margin:10px 0 6px;font:600 12px/1.3 ${FONT};color:${C.muted};text-transform:uppercase;letter-spacing:0.04em">${label}</p>`)}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate"><tr><td ${fill(C.bg)};border:1px solid ${C.rule};border-radius:10px;padding:12px 14px">${text(`<span style="font:14px/1.5 ui-monospace,Menlo,Consolas,monospace;color:${C.ink};word-break:break-all">${before}<a href="${SETUP_URL}" style="color:${C.ink};text-decoration:none">${url}</a>${after}</span>`)}</td></tr></table>`;
 };
-const muted = (text) => `<p style="margin:0;font:15px/1.55 ${FONT};color:${C.muted}">${text}</p>`;
+const muted = (html) => text(`<p style="margin:0;font:15px/1.55 ${FONT};color:${C.muted}">${html}</p>`);
 
-export const HTML = `<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark"></head><body style="margin:0;padding:0;background:${C.bg}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.bg}" style="background:${C.bg}"><tr><td align="center" style="padding:32px 16px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px"><tr><td bgcolor="${C.card}" style="background:${C.card};border:1px solid ${C.rule};border-radius:20px;padding:30px 26px">
-<p style="margin:0 0 4px;font:800 26px/1.2 ${FONT};color:${C.ink}">Am I <span style="color:${C.accent}">cooked?</span></p>
-<p style="margin:0 0 26px;font:16px/1.5 ${FONT};color:${C.muted}">Set it up on your laptop. It takes about 2 minutes.</p>
+export const HTML = `<!doctype html><html><head><meta charset="utf-8"><meta name="color-scheme" content="dark"><meta name="supported-color-schemes" content="dark">
+<style>u + .body .gb-s { background: #000; mix-blend-mode: screen; } u + .body .gb-d { background: #000; mix-blend-mode: difference; }</style></head>
+<body class="body" style="margin:0;padding:0;background-color:${C.bg}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.bg}" style="background-color:${C.bg};background-image:radial-gradient(ellipse 70% 320px at 50% 0, ${C.glow}, ${C.bg});background-repeat:no-repeat"><tr><td align="center" style="padding:36px 16px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:540px"><tr><td ${fill(C.card)};border:1px solid ${C.rule};border-radius:20px;padding:30px 26px">
+${text(`<p style="margin:0 0 4px;font:800 26px/1.2 ${FONT};color:${C.ink}">Am I <span style="color:${C.accent}">cooked?</span></p>`)}
+${text(`<p style="margin:0 0 26px;font:16px/1.5 ${FONT};color:${C.muted}">Set it up on your laptop. It takes about 2 minutes.</p>`)}
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
 ${step(1, "Open Terminal", muted("Mac: press ⌘ + Space, type Terminal, press Return.<br>Windows: press the Windows key, type PowerShell, press Enter."))}
 ${step(2, "Paste this and press Return", code("Mac or Linux", MAC_COMMAND) + code("Windows", WINDOWS_COMMAND))}
-${step(3, "Choose your school and AI app", muted("Sign in on your school’s page. Then ask your AI’s desktop app: <span style=\"color:${C.soft}\">“am I cooked?”</span>"))}
+${step(3, "Choose your school and AI app", muted(`Sign in on your school’s page. Then ask your AI’s desktop app: <span style="color:${C.soft}">“am I cooked?”</span>`))}
 </table>
-<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:4px"><tr><td bgcolor="${C.accent}" style="background:${C.accent};border-radius:12px"><a href="${SETUP_URL}" style="display:inline-block;padding:14px 24px;font:700 16px/1.2 ${FONT};color:${C.accentInk};text-decoration:none">Open the setup page</a></td></tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:4px"><tr><td ${fill(C.accent)};border-radius:12px"><a href="${SETUP_URL}" style="display:block;padding:14px 24px;text-decoration:none">${text(`<span style="font:700 16px/1.2 ${FONT};color:${C.accentInk}">Open the setup page</span>`)}</a></td></tr></table>
 </td></tr>
-<tr><td style="padding:18px 8px 0;font:12px/1.5 ${FONT};color:${C.muted};text-align:center">You got this because you asked for it on <a href="https://getamicooked.com" style="color:${C.muted}">getamicooked.com</a>. Nothing else will be sent unless you signed up for updates.</td></tr>
+<tr><td style="padding:18px 8px 0;text-align:center">${text(`<p style="margin:0;font:12px/1.5 ${FONT};color:${C.muted}">You got this because you asked for it on <a href="https://getamicooked.com" style="color:${C.muted}">getamicooked.com</a>. Nothing else will be sent unless you signed up for updates.</p>`)}</td></tr>
 </table>
 </td></tr></table>
 </body></html>`;
