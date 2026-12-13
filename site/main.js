@@ -14,6 +14,22 @@ if (hosted) {
   document.head.append(analytics);
 }
 
+// ---- Mobile school logo strip ----
+
+const schoolLogos = document.querySelector('.school-logos');
+function prepareSchoolLogos() {
+  if (!compactScreen.matches || schoolLogos.hasAttribute('data-playing')) return;
+  const logoList = schoolLogos.querySelector('.school-logos-list');
+  // Keep the logos ready before the animation brings them into the clipped viewport.
+  logoList.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+  const duplicateLogos = logoList.cloneNode(true);
+  duplicateLogos.setAttribute('aria-hidden', 'true');
+  logoList.after(duplicateLogos);
+  schoolLogos.setAttribute('data-playing', '');
+}
+compactScreen.addEventListener('change', prepareSchoolLogos);
+prepareSchoolLogos();
+
 // ---- OS tabs, auto-selected from the visitor's computer ----
 
 const osTabs = [...document.querySelectorAll('.segmented [role="tab"]')];
@@ -675,7 +691,7 @@ emailLink.addEventListener('submit', async (event) => {
   emailSend.textContent = 'Sending…';
   const status = await postJson('/api/send-link', {email});
   emailSend.disabled = false;
-  emailSend.textContent = 'Email me the setup link';
+  emailSend.textContent = 'Continue on my laptop';
   if (status === 204) {
     sentTo = email;
     emailLink.hidden = true;
@@ -683,8 +699,8 @@ emailLink.addEventListener('submit', async (event) => {
     return;
   }
   showEmailError(status === 400 ? 'That email doesn’t look right.'
-    : status === 429 ? 'That’s the limit for today. Tap Copy link below instead.'
-    : 'Couldn’t send it right now. Tap Copy link below instead.');
+    : status === 429 ? 'That’s the limit for today. Copy the command above instead.'
+    : 'Couldn’t send it right now. Copy the command above instead.');
 });
 emailUpdates.addEventListener('click', async () => {
   if (emailUpdates.disabled) return;
@@ -699,11 +715,4 @@ emailUpdates.addEventListener('click', async () => {
     emailUpdates.disabled = false;
     emailUpdates.textContent = 'Couldn’t sign you up. Try again';
   }
-});
-const showCommand = document.getElementById('show-command');
-showCommand.addEventListener('click', () => {
-  const on = document.body.classList.toggle('show-command');
-  showCommand.setAttribute('aria-expanded', String(on));
-  showCommand.textContent = on ? 'Hide the command' : 'On your laptop? Show the command';
-  if (on) installDetails.scrollIntoView({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
 });
