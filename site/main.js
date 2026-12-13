@@ -675,7 +675,7 @@ emailLink.addEventListener('submit', async (event) => {
   emailSend.textContent = 'Sending…';
   const status = await postJson('/api/send-link', {email});
   emailSend.disabled = false;
-  emailSend.textContent = 'Email me the setup link';
+  emailSend.textContent = 'Continue on my laptop';
   if (status === 204) {
     sentTo = email;
     emailLink.hidden = true;
@@ -683,8 +683,8 @@ emailLink.addEventListener('submit', async (event) => {
     return;
   }
   showEmailError(status === 400 ? 'That email doesn’t look right.'
-    : status === 429 ? 'That’s the limit for today. Tap Copy link below instead.'
-    : 'Couldn’t send it right now. Tap Copy link below instead.');
+    : status === 429 ? 'That’s the limit for today. Copy the command above instead.'
+    : 'Couldn’t send it right now. Copy the command above instead.');
 });
 emailUpdates.addEventListener('click', async () => {
   if (emailUpdates.disabled) return;
@@ -700,10 +700,20 @@ emailUpdates.addEventListener('click', async () => {
     emailUpdates.textContent = 'Couldn’t sign you up. Try again';
   }
 });
-const showCommand = document.getElementById('show-command');
-showCommand.addEventListener('click', () => {
-  const on = document.body.classList.toggle('show-command');
-  showCommand.setAttribute('aria-expanded', String(on));
-  showCommand.textContent = on ? 'Hide the command' : 'On your laptop? Show the command';
-  if (on) installDetails.scrollIntoView({block: 'nearest', behavior: reducedMotion ? 'auto' : 'smooth'});
-});
+
+// Phones: once the email form scrolls away, keep one button at the bottom that brings it back.
+const stickyCta = document.getElementById('sticky-cta');
+if ('IntersectionObserver' in window && matchMedia('(max-width: 600px)').matches) {
+  let formVisible = true, pastForm = false;
+  const updateSticky = () => { stickyCta.hidden = formVisible || !pastForm || !emailSent.hidden; };
+  new IntersectionObserver(([entry]) => {
+    formVisible = entry.isIntersecting;
+    pastForm = entry.boundingClientRect.top < 0;
+    updateSticky();
+  }).observe(emailLink.parentElement);
+  new MutationObserver(updateSticky).observe(emailSent, {attributes: true, attributeFilter: ['hidden']});
+  document.getElementById('sticky-cta-button').addEventListener('click', () => {
+    emailInput.scrollIntoView({behavior: 'smooth', block: 'center'});
+    setTimeout(() => emailInput.focus({preventScroll: true}), 400);
+  });
+}

@@ -24,10 +24,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=51">
+  <link rel="stylesheet" href="./styles.css?v=52">
   <link rel="alternate" type="text/markdown" href="./SKILL.md" title="Setup instructions for AI agents">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
-  <script src="./main.js?v=37" defer></script>
+  <script src="./main.js?v=38" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,17 @@
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="eyebrow enter enter-1">For students on D2L Brightspace</p>
       <h1 id="hero-title" class="enter enter-1">Am I<span class="mobile-title-break"></span> cooked?</h1>
-      <p class="lede enter enter-2"><span class="desktop-copy">Ask Claude, ChatGPT or Gemini. It reads your grades, deadlines and slides, then tells you straight.</span><span class="mobile-copy">Ask Claude, ChatGPT or Gemini.<br>It knows your grades, deadlines and slides.</span></p>
+      <p class="lede enter enter-2"><span class="desktop-copy">Ask Claude, ChatGPT or Gemini. It reads your grades, deadlines and slides, then tells you straight.</span><span class="mobile-copy">Ask Claude, ChatGPT or Gemini<br>about your courses.</span></p>
+      <div class="proof">
+        <p class="proof-label">Used by students at</p>
+        <ul class="proof-emblems">
+          <li><img src="./emblems/mcmaster.png" alt="McMaster University" width="309" height="339"></li>
+          <li><img src="./emblems/waterloo.png" alt="University of Waterloo" width="400" height="523"></li>
+          <li><img src="./emblems/western.png" alt="Western University" width="309" height="339"></li>
+          <li><img src="./emblems/queens.svg" alt="Queen’s University"></li>
+          <li><img src="./emblems/tmu.svg" alt="Toronto Metropolitan University"></li>
+        </ul>
+      </div>
 
       <!-- One box, three ways in: the command for your computer, or a prompt for your AI agent -->
       <div class="get enter enter-3" id="install">
@@ -119,19 +129,19 @@ Guide: https://<span data-domain>getamicooked.com</span>/references/setup.md</co
           </div>
         </details>
         <div class="mobile-cta">
+          <p class="email-link-label js-only">On your phone right now?</p>
           <form class="email-link js-only" id="email-link" novalidate>
             <input id="email-link-input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" aria-label="Your email" required>
             <p class="email-link-error" id="email-link-error" role="alert"></p>
-            <button class="email-link-send" id="email-link-send" type="submit">Email me the setup link</button>
-            <p class="email-link-note">Setup is on your laptop. Free, takes 2 minutes.</p>
+            <button class="email-link-send" id="email-link-send" type="submit">Continue on my laptop</button>
+            <p class="email-link-note">Free · Mac &amp; Windows · We don’t keep your address.</p>
           </form>
           <div class="email-link-sent" id="email-link-sent" role="status" hidden>
-            <p class="email-link-sent-title">Sent. Open it on your laptop.</p>
+            <p class="email-link-sent-title">Sent. Open the email on your laptop.</p>
+            <p class="email-link-sent-sub">Setup takes about 2 minutes.</p>
             <button class="text-button" id="email-link-updates" type="button">Also get occasional updates</button>
           </div>
           <div class="mobile-utilities">
-            <button class="text-button js-only" id="show-command" type="button" aria-controls="computer-install" aria-expanded="false">On your laptop? Show the command</button>
-            <span class="js-only" aria-hidden="true">·</span>
             <button class="text-button js-only" id="copy-setup" type="button">Copy link</button>
             <button class="text-button js-only" id="share-setup" type="button" hidden>Share link</button>
             <button class="text-button js-only" id="mobile-install-toggle" type="button" aria-expanded="false">see all steps</button>
@@ -223,6 +233,9 @@ Guide: https://<span data-domain>getamicooked.com</span>/references/setup.md</co
       </ul>
     </section>
   </main>
+
+  <!-- Phones: brings the email form back once it has scrolled away. -->
+  <div class="sticky-cta" id="sticky-cta" hidden><button type="button" id="sticky-cta-button">Continue on my laptop</button></div>
 
   <footer class="site-footer wrap">
     <p>Works with McMaster, Waterloo, Western, Queen’s, Guelph, Laurier, TMU, Ottawa, Carleton, Brock, Windsor, McGill, Calgary and any D2L Brightspace school.</p>
