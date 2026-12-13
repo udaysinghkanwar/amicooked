@@ -612,20 +612,29 @@ h1 { background: linear-gradient(110deg, var(--ink) 20%, #F5C39A 65%, var(--acce
 }
 
 /* Phones: header, school emblems, the command, then a way to continue on the laptop. */
-.proof, .sticky-cta { display: none; }
+.school-logos { display: none; }
 @media (max-width: 600px) {
   .hero { padding-block: 72px 48px; }
   .hero .eyebrow { display: none; }
   .hero h1 { font-size: clamp(2rem, 9.6vw, 2.75rem); line-height: 1; white-space: nowrap; }
   .hero .mobile-title-break { display: none; }
   .hero .lede { margin-top: 18px; max-width: none; font-size: 1rem; line-height: 1.5; text-wrap: initial; }
-  .proof { display: block; margin: 22px auto 0; text-align: center; }
-  .proof-label { margin: 0 0 8px; font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
-  .proof-emblems { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 6px 0 0; padding: 0; list-style: none; }
-  .proof-emblems img { display: block; width: auto; height: 36px; filter: grayscale(1) brightness(1.15); opacity: 0.5; }
-  .hero .get { display: flex; flex-direction: column; margin-top: 40px; }
-  .hero .install-details { order: 1; }
-  .hero .mobile-cta { order: 2; }
+  .school-logos { display: block; width: min(100%, 440px); margin: 22px auto 0; }
+  #school-logos-label { margin: 0 0 8px; font: 400 0.59375rem/1.0625rem var(--mono); letter-spacing: 0.065em; text-transform: uppercase; color: var(--muted); opacity: 0.8; }
+  .school-logos-window { overflow: auto hidden; scrollbar-width: thin; }
+  .school-logos-window:focus-visible { outline-offset: -2px; }
+  .school-logos-track { display: flex; width: max-content; }
+  .school-logos-list { display: flex; gap: 18px; flex: none; margin: 0; padding: 0 18px 0 0; list-style: none; }
+  .school-logos-list[aria-hidden] { display: none; }
+  .school-logos-list li { display: grid; place-items: center; }
+  .school-logos-list img { display: block; width: 104px; height: 36px; object-fit: contain; opacity: 0.6; filter: grayscale(1); }
+  @media (prefers-reduced-motion: no-preference) {
+    .school-logos[data-playing] .school-logos-window { overflow: hidden; overflow: clip; mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); }
+    .school-logos[data-playing] .school-logos-track { animation: slide-school-logos 52s linear infinite; will-change: transform; }
+    .school-logos[data-playing] .school-logos-window:focus-visible .school-logos-track { animation-play-state: paused; }
+    .school-logos[data-playing] .school-logos-list[aria-hidden] { display: flex; }
+  }
+  .hero .get { margin-top: 40px; }
   .hero .install-options { gap: 18px; }
   .hero .cmd .icon-button { width: 40px; height: 40px; border: 1px solid var(--rule-strong); border-radius: 10px; background: var(--raised); color: var(--soft); }
   .email-link-label { display: flex; align-items: center; gap: 12px; margin: 40px 0 10px; font-size: 0.8125rem; color: var(--muted); white-space: nowrap; }
@@ -634,12 +643,11 @@ h1 { background: linear-gradient(110deg, var(--ink) 20%, #F5C39A 65%, var(--acce
   .email-link-note { margin-top: 6px; line-height: 1.6; }
   .email-link-sent-sub { margin: 0; font-size: 0.875rem; color: var(--muted); }
   .mobile-utilities { display: none; }
-  .js body { padding-bottom: 84px; }
-  .sticky-cta { display: block; position: fixed; inset: auto 0 0; z-index: 50; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: linear-gradient(to top, var(--bg) 70%, transparent); }
-  .sticky-cta[hidden] { display: none; }
-  .sticky-cta button { width: 100%; min-height: 52px; border: 0; border-radius: 12px; background: var(--accent); color: var(--accent-ink); font: 700 1rem/1.3 var(--sans); cursor: pointer; box-shadow: 0 8px 24px -8px rgba(0,0,0,0.7); }
 }
 @media (max-width: 359px) {
-  .proof-emblems { gap: 14px; }
-  .proof-emblems img { height: 30px; }
+  .school-logos-list img { height: 30px; }
+}
+@keyframes slide-school-logos {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
 }

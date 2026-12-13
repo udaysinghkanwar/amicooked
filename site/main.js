@@ -14,6 +14,22 @@ if (hosted) {
   document.head.append(analytics);
 }
 
+// ---- Mobile school logo strip ----
+
+const schoolLogos = document.querySelector('.school-logos');
+function prepareSchoolLogos() {
+  if (!compactScreen.matches || schoolLogos.hasAttribute('data-playing')) return;
+  const logoList = schoolLogos.querySelector('.school-logos-list');
+  // Keep the logos ready before the animation brings them into the clipped viewport.
+  logoList.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+  const duplicateLogos = logoList.cloneNode(true);
+  duplicateLogos.setAttribute('aria-hidden', 'true');
+  logoList.after(duplicateLogos);
+  schoolLogos.setAttribute('data-playing', '');
+}
+compactScreen.addEventListener('change', prepareSchoolLogos);
+prepareSchoolLogos();
+
 // ---- OS tabs, auto-selected from the visitor's computer ----
 
 const osTabs = [...document.querySelectorAll('.segmented [role="tab"]')];
@@ -186,7 +202,13 @@ copySetup.addEventListener('click', async () => {
 });
 installDetails.open = true;
 syncInstallToggle();
+
+const showcase = document.querySelector('.showcase');
+const workflows = document.querySelector('.workflows');
+if (compactScreen.matches) workflows.after(showcase);
 compactScreen.addEventListener('change', () => {
+  if (compactScreen.matches) workflows.after(showcase);
+  else workflows.before(showcase);
   setPaused(reducedMotion);
   reserveHeight();
   restart(current);
@@ -700,20 +722,3 @@ emailUpdates.addEventListener('click', async () => {
     emailUpdates.textContent = 'Couldn’t sign you up. Try again';
   }
 });
-
-// Phones: once the email form scrolls away, keep one button at the bottom that brings it back.
-const stickyCta = document.getElementById('sticky-cta');
-if ('IntersectionObserver' in window && matchMedia('(max-width: 600px)').matches) {
-  let formVisible = true, pastForm = false;
-  const updateSticky = () => { stickyCta.hidden = formVisible || !pastForm || !emailSent.hidden; };
-  new IntersectionObserver(([entry]) => {
-    formVisible = entry.isIntersecting;
-    pastForm = entry.boundingClientRect.top < 0;
-    updateSticky();
-  }).observe(emailLink.parentElement);
-  new MutationObserver(updateSticky).observe(emailSent, {attributes: true, attributeFilter: ['hidden']});
-  document.getElementById('sticky-cta-button').addEventListener('click', () => {
-    emailInput.scrollIntoView({behavior: 'smooth', block: 'center'});
-    setTimeout(() => emailInput.focus({preventScroll: true}), 400);
-  });
-}

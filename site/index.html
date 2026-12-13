@@ -24,10 +24,10 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=52">
+  <link rel="stylesheet" href="./styles.css?v=60">
   <link rel="alternate" type="text/markdown" href="./SKILL.md" title="Setup instructions for AI agents">
   <script>document.documentElement.classList.replace("no-js", "js");</script>
-  <script src="./main.js?v=38" defer></script>
+  <script src="./main.js?v=42" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -38,16 +38,28 @@
       <p class="eyebrow enter enter-1">For students on D2L Brightspace</p>
       <h1 id="hero-title" class="enter enter-1">Am I<span class="mobile-title-break"></span> cooked?</h1>
       <p class="lede enter enter-2"><span class="desktop-copy">Ask Claude, ChatGPT or Gemini. It reads your grades, deadlines and slides, then tells you straight.</span><span class="mobile-copy">Ask Claude, ChatGPT or Gemini<br>about your courses.</span></p>
-      <div class="proof">
-        <p class="proof-label">Used by students at</p>
-        <ul class="proof-emblems">
-          <li><img src="./emblems/mcmaster.png" alt="McMaster University" width="309" height="339"></li>
-          <li><img src="./emblems/waterloo.png" alt="University of Waterloo" width="400" height="523"></li>
-          <li><img src="./emblems/western.png" alt="Western University" width="309" height="339"></li>
-          <li><img src="./emblems/queens.svg" alt="Queen’s University"></li>
-          <li><img src="./emblems/tmu.svg" alt="Toronto Metropolitan University"></li>
-        </ul>
-      </div>
+      <section class="school-logos" aria-labelledby="school-logos-label">
+        <h2 id="school-logos-label">Used by students at</h2>
+        <div class="school-logos-window" role="group" aria-labelledby="school-logos-label" tabindex="0">
+          <div class="school-logos-track">
+            <ul class="school-logos-list" role="list">
+              <li><img loading="lazy" decoding="async" src="./emblems/mcmaster.webp" alt="McMaster University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/waterloo.webp" alt="University of Waterloo"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/western.webp" alt="Western University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/queens.webp" alt="Queen’s University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/guelph.webp" alt="University of Guelph"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/laurier.webp" alt="Wilfrid Laurier University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/tmu.webp" alt="Toronto Metropolitan University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/ottawa.webp" alt="University of Ottawa"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/carleton.webp" alt="Carleton University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/brock.webp" alt="Brock University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/windsor.webp" alt="University of Windsor"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/mcgill.webp" alt="McGill University"></li>
+              <li><img loading="lazy" decoding="async" src="./emblems/calgary.webp" alt="University of Calgary"></li>
+            </ul>
+          </div>
+        </div>
+      </section>
 
       <!-- One box, three ways in: the command for your computer, or a prompt for your AI agent -->
       <div class="get enter enter-3" id="install">
@@ -61,7 +73,7 @@
         </div>
         <ol class="install-steps" role="tabpanel" id="os-mac-panel" aria-labelledby="os-mac">
           <li><p class="step-title">Open Terminal</p><p class="step-hint">Press ⌘ + Space, type Terminal, then press Return.</p></li>
-          <li><p class="step-title"><span class="desktop-copy">Paste this and press Return</span><span class="mobile-copy">Paste this in Terminal on your laptop</span></p>
+          <li><p class="step-title"><span class="desktop-copy">Paste this and press Return</span><span class="mobile-copy">To install, paste this in Terminal on your laptop</span></p>
             <div class="cmd">
               <code id="cmd-mac">curl -fsSL https://<span data-domain>getamicooked.com</span>/install.sh | sh</code>
               <button class="icon-button" type="button" data-copy="cmd-mac" aria-label="Copy the Mac and Linux install command">
@@ -73,7 +85,7 @@
         </ol>
         <ol class="install-steps" role="tabpanel" id="os-win-panel" aria-labelledby="os-win" hidden>
           <li><p class="step-title">Open PowerShell</p><p class="step-hint">Press the Windows key, type PowerShell, then press Enter.</p></li>
-          <li><p class="step-title"><span class="desktop-copy">Paste this and press Enter</span><span class="mobile-copy">Paste this in PowerShell on your laptop</span></p>
+          <li><p class="step-title"><span class="desktop-copy">Paste this and press Enter</span><span class="mobile-copy">To install, paste this in Powershell on your laptop</span></p>
             <div class="cmd">
               <code id="cmd-win">irm https://<span data-domain>getamicooked.com</span>/install.ps1 | iex</code>
               <button class="icon-button" type="button" data-copy="cmd-win" aria-label="Copy the Windows install command">
@@ -134,7 +146,7 @@ Guide: https://<span data-domain>getamicooked.com</span>/references/setup.md</co
             <input id="email-link-input" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="Your email" aria-label="Your email" required>
             <p class="email-link-error" id="email-link-error" role="alert"></p>
             <button class="email-link-send" id="email-link-send" type="submit">Continue on my laptop</button>
-            <p class="email-link-note">Free · Mac &amp; Windows · We don’t keep your address.</p>
+            <p class="email-link-note">Free · We don’t keep your address.</p>
           </form>
           <div class="email-link-sent" id="email-link-sent" role="status" hidden>
             <p class="email-link-sent-title">Sent. Open the email on your laptop.</p>
@@ -233,9 +245,6 @@ Guide: https://<span data-domain>getamicooked.com</span>/references/setup.md</co
       </ul>
     </section>
   </main>
-
-  <!-- Phones: brings the email form back once it has scrolled away. -->
-  <div class="sticky-cta" id="sticky-cta" hidden><button type="button" id="sticky-cta-button">Continue on my laptop</button></div>
 
   <footer class="site-footer wrap">
     <p>Works with McMaster, Waterloo, Western, Queen’s, Guelph, Laurier, TMU, Ottawa, Carleton, Brock, Windsor, McGill, Calgary and any D2L Brightspace school.</p>
