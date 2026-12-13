@@ -202,13 +202,7 @@ copySetup.addEventListener('click', async () => {
 });
 installDetails.open = true;
 syncInstallToggle();
-
-const showcase = document.querySelector('.showcase');
-const workflows = document.querySelector('.workflows');
-if (compactScreen.matches) workflows.after(showcase);
 compactScreen.addEventListener('change', () => {
-  if (compactScreen.matches) workflows.after(showcase);
-  else workflows.before(showcase);
   setPaused(reducedMotion);
   reserveHeight();
   restart(current);
