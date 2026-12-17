@@ -72,7 +72,7 @@ describe("getApiHeaders", () => {
     const assertions = [expect(first).rejects.toBeInstanceOf(LoginPendingError), expect(second).rejects.toBeInstanceOf(LoginPendingError)];
     await vi.advanceTimersByTimeAsync(IN_CALL_WAIT_MS + 1);
     await Promise.all(assertions);
-    // Both calls share one login window
+    // Both calls share one login window, so only one browser opens
     expect(interactive).toHaveBeenCalledTimes(1);
     finishLogin(null);
     await vi.advanceTimersByTimeAsync(0);
