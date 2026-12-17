@@ -1,6 +1,7 @@
 # On the 1st and 15th of each month, saves Am I Cooked's numbers to the private repo udaysinghkanwar/amicooked-stats:
 #   main branch:   stats.csv gains one line per run (installs, npm downloads, setups, copies, upgrades, repo traffic),
 #                  so history builds up. GitHub only keeps repo traffic for 14 days.
+#                  schools.csv gains one line per school per run (date, school, finished setups), counts only.
 #   backup branch: backup.json, every record in the stats database, email signups included. It is force-pushed as a
 #                  single commit, so only the latest copy exists and a deleted email leaves the backup at the next run.
 # The runs also keep the free Upstash database active (it is archived after 30 idle days).
@@ -60,12 +61,13 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.STATS_TOKEN || github.token }}
           KV_REST_API_URL: ${{ secrets.KV_REST_API_URL }}
           KV_REST_API_READ_ONLY_TOKEN: ${{ secrets.KV_REST_API_READ_ONLY_TOKEN }}
-        run: node scripts/stats.mjs --csv stats-repo/stats.csv
+        run: node scripts/stats.mjs --csv stats-repo/stats.csv --schools-csv stats-repo/schools.csv
 
       - name: Save stats history
         working-directory: stats-repo
         run: |
           git add stats.csv
+          if [ -f schools.csv ]; then git add schools.csv; fi
           git commit -m "stats: $(date -u +%F)"
           git push origin main
 
