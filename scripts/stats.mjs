@@ -1,6 +1,8 @@
 // Prints Am I Cooked's numbers: installs, npm downloads, finished setups, upgrades and repo traffic.
 //   npm run stats               print a table
-//   npm run stats -- --csv F    also append one line to CSV file F (used by the weekly workflow)
+//   npm run stats -- --csv F    also append one line to CSV file F (used by the stats workflow)
+//   npm run stats -- --schools-csv F
+//                               also append one line per school (date,school,setups) to CSV file F
 // Redis credentials come from the environment or .env.local (`vercel env pull .env.local`).
 // GitHub uses GITHUB_TOKEN / GH_TOKEN, or `gh auth token`. Anything unavailable shows as "-".
 import { execFileSync } from "child_process";
@@ -179,4 +181,16 @@ if (csvAt !== -1) {
   }
   appendFileSync(file, `${values.map((v) => v ?? "").join(",")}\n`);
   console.log(`Appended to ${file}`);
+}
+
+// Finished setups per school, one line per school per run. Counts only, from the existing setup:schools totals.
+const schoolsAt = process.argv.indexOf("--schools-csv");
+if (schoolsAt !== -1 && setup) {
+  const file = process.argv[schoolsAt + 1];
+  if (!existsSync(file)) appendFileSync(file, "date,school,setups\n");
+  const rows = Object.entries(setup.schools)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([school, n]) => `${today},${school},${n}\n`);
+  appendFileSync(file, rows.join(""));
+  console.log(`Appended ${rows.length} schools to ${file}`);
 }
