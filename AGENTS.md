@@ -28,6 +28,6 @@ A local MCP server that lets students' AI apps read their D2L Brightspace course
 
 - Run `npm test` before committing; keep commits small with short messages.
 - Never print tokens, cookies or pairing codes to logs. `mcp` mode must keep stdout clean.
-- Course tools are read-only; only the lesson tools write, and only inside `filesDir/Lessons`. Tool errors are returned as results so the AI can relay them.
+- Brightspace tools are read-only. Lesson tools write inside `filesDir/Lessons`; study tools save local progress under `AMICOOKED_HOME/study`. Tool errors are returned as results so the AI can relay them.
 - After editing `skill/` or `install/`, run `npm run sync:skill`.
 - Release: `npm version patch` then `git push --follow-tags`; CI builds binaries, makes the GitHub release, then publishes to npm. See RELEASING.md.

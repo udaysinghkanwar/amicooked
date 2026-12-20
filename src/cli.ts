@@ -16,6 +16,7 @@ import { updateCommand } from "./cli/update.js";
 import { featuresCommand } from "./features.js";
 import { refreshSkills } from "./skills.js";
 import { prepareVideoSafely, videoCommand } from "./video/command.js";
+import { studyDashboard } from "./study/dashboard.js";
 import { acquireVideoLock } from "./video/runtime.js";
 
 const HELP = `Am I Cooked ${VERSION}: ask your AI about your D2L Brightspace courses.
@@ -35,6 +36,7 @@ Usage: amicooked <command>
   update       Update the app and installed skills (--check to only check; --json)
   auto-update  Manage automatic patch updates: enable|disable|status|check-if-due
   video        Manage local lecture-video tools: status|prepare|probe|render-slides|run
+  study dashboard  Export an interactive local mastery dashboard
   features     List available features; features <id> reads a guide (--json)
   uninstall    Disconnect your AI apps (--purge also deletes your login and settings)
   mcp          Run the MCP server over stdio (AI apps run this for you)
@@ -90,6 +92,9 @@ async function main(argv: string[]): Promise<number> {
       return automaticUpdateCommand(positionals[1], values.json);
     case "update":
       return updateCommand({ check: values.check, json: values.json, withVideo: values["with-video-deps"] });
+    case "study":
+      if (positionals[1] !== "dashboard") throw new Error("Usage: amicooked study dashboard");
+      return studyDashboard();
     case "features":
       return featuresCommand(positionals[1], values.json);
     case "refresh-skills": {

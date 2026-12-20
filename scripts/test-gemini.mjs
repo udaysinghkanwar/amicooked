@@ -44,7 +44,7 @@ try {
   assert(ready, "Local HTTP service did not become ready");
   assert.equal(installGeminiHttp(connection, home), "added");
   assert.equal(installGeminiHttp(connection, home), "unchanged");
-  assert.equal(await checkMcp(geminiEntry(home)), 15);
+  assert.equal(await checkMcp(geminiEntry(home)), 22);
   const client = new Client({ name: "gemini-http-discovery", version: "1" });
   await client.connect(new StreamableHTTPClientTransport(new URL(connection.url), {
     requestInit: { headers: connection.headers },
@@ -53,7 +53,7 @@ try {
     assert.match(client.getInstructions(), /get_lecture_video_workflow/);
     // Only the lesson tools write, and nothing reaches beyond the student's computer
     const { tools } = await client.listTools();
-    const writers = ["create_video_lesson", "write_video_lesson_file", "start_video_render"];
+    const writers = ["create_video_lesson", "write_video_lesson_file", "start_video_render", "create_skill_map", "record_attempt"];
     for (const name of [...writers, "get_video_render", "am_i_cooked", "get_lecture_video_workflow"]) {
       assert(tools.some(tool => tool.name === name), `missing ${name}`);
     }
@@ -68,7 +68,7 @@ try {
   } finally {
     await client.close();
   }
-  assert.match(run(["doctor"]), /15 tools verified/);
+  assert.match(run(["doctor"]), /22 tools verified/);
   assert.equal(existsSync(path.join(home, ".claude")), false);
   assert.equal(existsSync(path.join(home, ".codex")), false);
   run(["uninstall"]);

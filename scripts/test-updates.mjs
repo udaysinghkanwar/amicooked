@@ -45,7 +45,7 @@ try {
   client = new Client({ name: "update-smoke-test", version: "1" });
   await client.connect(new StdioClientTransport({ command, args: [...args, "mcp"], env }));
   const list = await client.listTools();
-  const writers = new Set(["create_video_lesson", "write_video_lesson_file", "start_video_render"]);
+  const writers = new Set(["create_video_lesson", "write_video_lesson_file", "start_video_render", "create_skill_map", "record_attempt"]);
   assert.ok(list.tools.every(t => t.annotations?.readOnlyHint === !writers.has(t.name)));
   const catalogue = JSON.parse(run("features", "--json")).features;
   for (const feature of catalogue) {
