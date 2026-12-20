@@ -74,6 +74,14 @@ The AI session needs local command and file access and permission to launch the 
 
 Managed lessons automatically use narrated slides if the browser probe or renderer cannot finish. Temporary-file cleanup failures (including Windows folder locks) are returned as warnings and do not replace the probe result or a verified export. Direct video commands report stages on stderr while keeping their final JSON on stdout. `get_video_render` includes the latest stage, scene count when available, and its `updatedAt` timestamp separately from the supervisor heartbeat, so any connected AI client can check useful progress. Locked scratch files may remain at the exact path reported in a cleanup warning; cleanup never scans course folders or stops unrelated processes.
 
+## Adaptive Study Mode
+
+With this fork running in your connected AI app, ask **“Teach me what I need for my MATH 115 final”** or **“What should I study today? I have 25 minutes.”** The guided workflow checks Brightspace for exam dates and course materials, creates a skill map, assesses your starting point, and tutors you according to the evidence. Ask for a mock exam or flashcards to practise the skills in scope.
+
+Progress and review dates are saved in SQLite under `AMICOOKED_HOME/study` (default `~/.amicooked/study`) for your signed-in Brightspace account. Run `amicooked study dashboard` and open the printed file to filter your skills and inspect their evidence. Run the command again for a fresh snapshot.
+
+To try the fork from source, check out `adaptive-study-mode`, run `npm ci && npm run build` on Node 22.13 or later, then run `node dist/cli.js setup --skip-video-deps` and restart the connected AI app. Use `node dist/cli.js study dashboard` from the checkout. See the [Adaptive Study guide](skill/references/adaptive-study.md) for the MCP workflow.
+
 ## Tools
 
 | Tool | What it does |
@@ -87,6 +95,9 @@ Managed lessons automatically use narrated slides if the browser probe or render
 | `get_course_content` | Modules, lectures and files |
 | `download_file` | Save a course file and read its text (PDF, Word, PowerPoint) |
 | `read_file` | Read a file you already downloaded |
+| `start_study_session`, `create_skill_map` | Retrieve study context and save a cited skill map |
+| `get_learning_strategy`, `record_attempt` | Choose a teaching method and save diagnostic or practice evidence |
+| `get_mastery`, `get_due_reviews`, `get_study_plan` | Check progress, review skills, and plan around upcoming assessments |
 | `get_feature_guide` | List shipped features or read a bundled guide |
 | `get_lecture_video_workflow` | Get the video guide, check the installation and locate the local launcher |
 | `create_video_lesson`, `write_video_lesson_file` | For chats without a shell: build a slide lesson (SVG slides, narration text) in your `Lessons` folder |

@@ -17,6 +17,7 @@ export function serverInstructions(): string {
   return [
     "Start with Am I Cooked for requests about the student's own courses. For a requested lecture or study video, check the managed workflow before choosing any renderer or narration tool.",
     ...routes,
+    "- For what to study today, use get_study_plan. For mastery or due reviews, use get_mastery or get_due_reviews.",
     "",
     courseGuide.trim(),
   ].join("\n");

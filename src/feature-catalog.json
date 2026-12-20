@@ -27,5 +27,13 @@
     "requests": "setting up or troubleshooting Am I Cooked, connecting an AI app, or signing in to Brightspace",
     "requires": "Local command access and Chrome or Edge.",
     "guide": "references/setup.md"
+  },
+  "adaptive-study": {
+    "name": "Adaptive Study Mode",
+    "description": "Course-grounded tutoring, mastery tracking and spaced review.",
+    "requests": "personalized tutoring, exam preparation, practice exams, or course flashcards",
+    "requires": "A Brightspace login and an AI app connected to Am I Cooked.",
+    "guide": "references/adaptive-study.md",
+    "mcpTool": "start_study_session"
   }
 }

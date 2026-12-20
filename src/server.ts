@@ -8,6 +8,7 @@ import { downloadFileTool, readFileTool } from "./tools/files.js";
 import type { Tool } from "./tools/types.js";
 import { VERSION } from "./version.js";
 import { getFeatureGuide, getLectureVideoWorkflow } from "./features.js";
+import { STUDY_TOOLS } from "./tools/study.js";
 import { LESSON_TOOLS } from "./tools/lessons.js";
 import { maybeStartAutomaticUpdate } from "./cli/autoUpdate.js";
 
@@ -28,6 +29,7 @@ export const TOOLS: Tool[] = [
   getFeatureGuide,
   getLectureVideoWorkflow,
   ...LESSON_TOOLS,
+  ...STUDY_TOOLS,
 ];
 
 export function createServer(options: { instructions?: string } = {}): McpServer {
