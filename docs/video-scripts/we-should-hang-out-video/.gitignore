@@ -1,0 +1,5 @@
+node_modules/
+.hyperframes/
+work/
+assets/film.js
+*.mp4

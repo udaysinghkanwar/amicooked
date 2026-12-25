@@ -1,0 +1,130 @@
+[
+ {
+  "f": "am_michael_01",
+  "voice": "am_michael",
+  "say": "Exams are fucking done.",
+  "speed": 1.0,
+  "t": 0.25,
+  "cap": "Exams are|fucking done.",
+  "d": 1.509375
+ },
+ {
+  "f": "am_michael_02",
+  "voice": "am_michael",
+  "say": "Which means it's \"we should hang out\" season.",
+  "speed": 1.0,
+  "t": 2.25,
+  "cap": "Which means it\u2019s|\u201cwe should hang out\u201d|season.",
+  "d": 2.506083333333333
+ },
+ {
+  "f": "am_michael_03",
+  "voice": "am_michael",
+  "say": "Here's the thing.",
+  "speed": 0.95,
+  "t": 5.3,
+  "cap": "Here\u2019s the thing.",
+  "d": 1.0382083333333334
+ },
+ {
+  "f": "am_michael_04",
+  "voice": "am_michael",
+  "say": "In this world, those plans never happen.",
+  "speed": 0.95,
+  "t": 7.0,
+  "cap": "In this world,|those plans|never happen.",
+  "d": 2.5090416666666666
+ },
+ {
+  "f": "am_michael_05",
+  "voice": "am_michael",
+  "say": "We said it in grade twelve, and we lived four minutes apart.",
+  "speed": 1.0,
+  "t": 12.25,
+  "cap": "We said it|in grade 12,|and we lived|four minutes apart.",
+  "d": 3.5471666666666666
+ },
+ {
+  "f": "am_michael_06",
+  "voice": "am_michael",
+  "say": "We said it the next Christmas.",
+  "speed": 1.0,
+  "t": 16.9,
+  "cap": "We said it|the next Christmas.",
+  "d": 1.6484166666666666
+ },
+ {
+  "f": "am_michael_07",
+  "voice": "am_michael",
+  "say": "One year we said, \"this year for sure.\"",
+  "speed": 1.02,
+  "t": 19.8,
+  "cap": "One year we said|\u201cthis year for sure.\u201d",
+  "d": 2.284
+ },
+ {
+  "f": "am_michael_08",
+  "voice": "am_michael",
+  "say": "It was December thirty-first.",
+  "speed": 0.98,
+  "t": 22.5,
+  "cap": "It was|December 31st.",
+  "d": 1.9687916666666667
+ },
+ {
+  "f": "am_michael_09",
+  "voice": "am_michael",
+  "say": "And we said it last Christmas.",
+  "speed": 0.88,
+  "t": 25.4,
+  "cap": "And we said it|last Christmas.",
+  "d": 1.8452083333333333
+ },
+ {
+  "f": "am_michael_10",
+  "voice": "am_michael",
+  "say": "And I was about to say it again.",
+  "speed": 0.9,
+  "t": 30.7,
+  "cap": "And I was about|to say it again.",
+  "cls": "low",
+  "d": 1.9013333333333333
+ },
+ {
+  "f": "am_michael_11",
+  "voice": "am_michael",
+  "say": "So, I just went.",
+  "speed": 0.9,
+  "t": 34.4,
+  "cap": "So I just went.",
+  "d": 1.3379583333333334
+ },
+ {
+  "f": "am_michael_12",
+  "voice": "am_michael",
+  "say": "I did not think this part through.",
+  "speed": 0.95,
+  "t": 49,
+  "cap": "I did not think|this part through.",
+  "d": 1.8930833333333332
+ },
+ {
+  "f": "af_heart_13",
+  "voice": "af_heart",
+  "say": "I was just about to come get you.",
+  "speed": 1.0,
+  "t": 53.2,
+  "cap": "I was just about|to come get you.",
+  "d": 1.7362083333333334
+ },
+ {
+  "f": "af_heart_14",
+  "voice": "af_heart",
+  "say": "Who is that?",
+  "speed": 0.9,
+  "t": 66.75,
+  "muffle": 1,
+  "g": 0.8,
+  "d": 0.8925833333333333
+ }
+]

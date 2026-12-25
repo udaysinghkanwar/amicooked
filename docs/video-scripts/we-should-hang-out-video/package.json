@@ -1,0 +1,20 @@
+{
+  "name": "we-should-hang-out-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 clips.py && esbuild src/film.js --bundle --minify --format=iife --outfile=assets/film.js --log-level=warning",
+    "voice": "uv run --python 3.12 --with-requirements requirements.txt voice.py work",
+    "audio": "uv run --python 3.12 --with-requirements requirements.txt audio.py work node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx",
+    "sheet": "node tools/sheet.mjs",
+    "preview": "npm run build && hyperframes preview",
+    "check": "npm run build && hyperframes check --json",
+    "render": "npm run build && hyperframes render --quality delivery --fps 30 --browser-gpu --output we-should-hang-out.mp4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "hyperframes": "0.10.70",
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.170.0"
+  }
+}
