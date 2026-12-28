@@ -1,0 +1,50 @@
+/* The result card page. Colours, type and the footer come from styles.css. */
+.card-main { max-width: 960px; padding-block: 12px 40px; }
+.card-back { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; color: var(--muted); }
+.card-page h1 { font-size: clamp(1.25rem, 6.4vw, 3.25rem); line-height: 1.05; }
+.card-sub { margin-top: 6px; color: var(--muted); }
+
+.card-tool { display: grid; gap: 14px; margin-top: 14px; }
+.card-stage {
+  position: relative; justify-self: center; aspect-ratio: 4 / 5;
+  /* On a phone the picture, slider and first button share one screen */
+  width: min(100%, 420px, max(240px, 40vh)); width: min(100%, 420px, max(240px, 40svh));
+}
+.card-stage canvas, .card-stage img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 0 0 1px var(--rule); }
+.card-stage img { -webkit-touch-callout: default; }
+.card-stage img[hidden] { display: none; }
+
+.card-controls { display: flex; flex-direction: column; min-width: 0; }
+.card-label { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 0.9375rem; color: var(--muted); }
+.card-label output { font-weight: 700; color: var(--ink); }
+
+.card-controls input[type="range"] { appearance: none; -webkit-appearance: none; width: 100%; height: 48px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.card-controls input::-webkit-slider-runnable-track { height: 14px; border-radius: 999px; background: var(--heat-gradient); }
+.card-controls input::-moz-range-track { height: 14px; border-radius: 999px; background: var(--heat-gradient); }
+.card-controls input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 38px; margin-top: -12px; border: 3px solid var(--bg); border-radius: 999px; background: var(--ink); }
+.card-controls input::-moz-range-thumb { box-sizing: border-box; width: 22px; height: 38px; border: 3px solid var(--bg); border-radius: 999px; background: var(--ink); }
+.card-ends { display: flex; justify-content: space-between; margin-top: -4px; font-size: 0.8125rem; color: var(--muted); }
+
+.card-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.card-actions button { flex: 1 1 140px; min-height: 52px; padding: 8px 14px; border: 1px solid transparent; border-radius: 12px; font: 700 1rem/1.3 var(--sans); cursor: pointer; }
+.card-actions button[hidden] { display: none; }
+.card-primary { background: var(--accent); color: var(--accent-ink); }
+.card-actions .card-secondary, .card-share-ready #card-save { background: var(--raised); color: var(--ink); border-color: var(--rule-strong); }
+.card-share-ready #card-share { flex-basis: 100%; }
+.card-status { margin-top: 10px; font-size: 0.875rem; color: var(--raw); }
+.card-status:empty { display: none; }
+.card-hint, .card-privacy { margin-top: 10px; font-size: 0.8125rem; line-height: 1.5; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .card-hint { display: none; } }
+
+.card-real { margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.card-real h2 { font: 700 1.25rem/1.35 var(--sans); color: var(--accent); }
+.card-real p { margin-top: 8px; max-width: 60ch; color: var(--soft); }
+@media (max-width: 600px) { .card-real .mobile-copy { display: block; } }
+.card-real a { color: var(--ink); font-weight: 700; }
+
+@media (min-width: 760px) {
+  .card-main { padding-block: 28px 56px; }
+  .card-tool { grid-template-columns: 400px minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 28px; }
+  .card-stage { width: 100%; }
+  .card-page .site-footer { max-width: 960px; }
+}
