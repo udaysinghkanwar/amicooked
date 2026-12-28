@@ -1,0 +1,72 @@
+<!doctype html>
+<!--
+  The result card. Everything happens in card.js on the visitor's device: no analytics script,
+  no counter, no storage and no requests beyond this page's own files. If that ever changes,
+  privacy.html and the line under the buttons have to change with it.
+  When card.css or card.js change, bump the ?v= number on their links.
+-->
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How cooked are you? · Am I Cooked</title>
+  <meta name="description" content="Pick your rating from 0 to 10 and save a card to share. No grades asked, nothing sent to us.">
+  <meta name="theme-color" content="#0E0C0B">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How cooked are you?">
+  <meta property="og:description" content="Pick your rating from 0 to 10. Share the damage.">
+  <meta property="og:image" content="https://getamicooked.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css?v=60">
+  <link rel="stylesheet" href="./card.css?v=1">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
+  <script src="./card.js?v=1" defer></script>
+</head>
+<body class="card-page">
+  <main id="main" class="wrap card-main">
+    <a class="card-back" href="./">← Am I Cooked</a>
+    <h1>How cooked are you?</h1>
+    <p class="card-sub">Pick your rating. Share the damage.</p>
+    <noscript><p class="card-sub">The card is drawn on your device, so this page needs JavaScript turned on.</p></noscript>
+
+    <div class="card-tool js-only">
+      <!-- The canvas follows the slider. The image on top is the finished picture, so press and hold can save it. -->
+      <div class="card-stage">
+        <canvas id="card-canvas" width="1080" height="1350" aria-hidden="true"></canvas>
+        <img id="card-image" alt="" hidden>
+      </div>
+
+      <div class="card-controls">
+        <label class="card-label" for="card-rating">Your rating <output id="card-output" for="card-rating">Toasty, 5/10</output></label>
+        <input id="card-rating" type="range" min="0" max="10" step="1" value="5" autocomplete="off">
+        <div class="card-ends" aria-hidden="true"><span>Raw</span><span>Well done</span></div>
+
+        <div class="card-actions">
+          <button class="card-primary" id="card-share" type="button" hidden>Share my card</button>
+          <button class="card-primary" id="card-save" type="button">Save image</button>
+          <button class="card-secondary" id="card-line" type="button">Different joke</button>
+        </div>
+        <p class="card-status" id="card-status" role="status"></p>
+        <p class="sr-only" id="card-joke" aria-live="polite"></p>
+        <p class="card-hint">Not saving? Press and hold the picture, or take a screenshot.</p>
+        <p class="card-privacy">Made on your device. We don’t ask for your grades, and nothing you pick is sent to us.</p>
+      </div>
+    </div>
+
+    <section class="card-real" aria-labelledby="card-real-title">
+      <h2 id="card-real-title">Want your real rating?</h2>
+      <p>Connect your AI to Brightspace and ask “am I cooked?” It checks your grades and deadlines, then tells you straight. It’s free, and setup needs a laptop.</p>
+      <p class="mobile-copy">Go to <a href="./#install">getamicooked.com</a> and send the link to your laptop.</p>
+      <p class="desktop-copy"><a href="./#install">Set it up at getamicooked.com</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer wrap">
+    <p class="legal"><a href="https://github.com/udaysinghkanwar/amicooked">GitHub</a> <span aria-hidden="true">·</span> <a href="./privacy.html">Privacy</a> <span aria-hidden="true">·</span> Not affiliated with D2L or any university.</p>
+  </footer>
+</body>
+</html>
